@@ -8,6 +8,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import url from 'node:url'
+import { buildLiveTemplates, slotName } from './live-templates.mjs'
 
 const HERE = path.dirname(url.fileURLToPath(import.meta.url))
 const OUT_DIR = path.resolve(HERE, '..', 'src', 'main')
@@ -191,11 +192,13 @@ function genTagConstant() {
 ${attrEntries.join('\n')}
       TAG_CONSTANT.put("${tag}", m);
     }`)
-    if (data.slots.length) {
+    // 插槽名归一后再写入：文档行里混有「[已废弃] (deprecated 起)」「(2.13.0 起)」等标注和跳转链接
+    const slots = [...new Set(data.slots.map((s) => slotName(s.name)).filter(Boolean))]
+    if (slots.length) {
       slotBlocks.push(
-        `    TAG_SLOTS.put("${tag}", new String[]{${data.slots
+        `    TAG_SLOTS.put("${tag}", new String[]{${slots
           .slice(0, 12)
-          .map((s) => `"${javaEsc(s.name)}"`)
+          .map((n) => `"${javaEsc(n)}"`)
           .join(', ')}});`,
       )
     }
@@ -289,106 +292,28 @@ ${fields.join('\n\n')}
 }
 
 // ============ 生成 3) beaver.xml live templates ============
-function genTemplates() {
-  // context ID 以 IDE 2024.2 发行版内置 liveTemplates 实测为准（此前误用 TSX/JSX——
-  // 平台从未注册过这两个 ID，IDE 静默忽略，模板在 .tsx 中永远不生效）：
-  //   标记区：HTML / XML / TSX_HTML（.tsx JSX 区）/ JSX_HTML（.jsx JSX 区）/ VUE_TEMPLATE（.vue 模板段）
-  //   脚本区：VUE_SCRIPT（.vue script 段）/ TS_STATEMENT / JS_STATEMENT / *_TOP_LEVEL_STATEMENT
-  const CTX_MARKUP = [
-    'HTML', 'XML',
-    'VUE_TEMPLATE',
-    'TSX_HTML', 'JSX_HTML',
-  ]
-  const CTX_TSX = [
-    'TSX_HTML', 'JSX_HTML',
-    'VUE_SCRIPT', // .vue <script lang="tsx"> 段
-  ]
-  const CTX_SCRIPT = [
-    'VUE_SCRIPT',
-    'TS_STATEMENT', 'TS_TOP_LEVEL_STATEMENT',
-    'JS_STATEMENT', 'JS_TOP_LEVEL_STATEMENT',
-  ]
-
-  const ctxOptions = (ids) => ids.map((id) => `<option name="${id}" value="true"/>`).join('')
-
-  const T = (name, value, contexts = CTX_MARKUP) => `  <template name="b${name}" value="${escHtml(value)}" description="beaver-ui ${name}" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
-    <context>
-      ${ctxOptions(contexts)}
-    </context>
-  </template>`
-
-  const items = [
-    // ---- 基础表单 ----
-    ['Button', `<b-button type="primary">$X$</b-button>`],
-    ['Input', `<b-input v-model="form.$X$" placeholder="请输入" clearable />`],
-    ['Select', `<b-select v-model="form.$X$" placeholder="请选择" clearable />`],
-    ['SelectV2', `<b-select-v2 v-model="form.$X$" :options="options" placeholder="请选择" filterable clearable />`],
-    ['Cascader', `<b-cascader v-model="form.$X$" :options="options" :props="{ checkStrictly: true }" clearable />`],
-    ['TreeSelect', `<b-tree-select v-model="form.$X$" :data="treeData" :props="{ label: 'name' }" clearable />`],
-    ['DatePicker', `<b-date-picker v-model="form.$X$" type="daterange" start-placeholder="开始时间" end-placeholder="结束时间" />`],
-    ['DatePickerPanel', `<b-date-picker-panel v-model="date" type="date" />`],
-    ['Calendar', `<b-calendar v-model="date" />`],
-    ['Dialog', `<b-dialog v-model="dialogVisible" title="$X$" width="600px">\n  <template #footer>\n    <b-button @click="dialogVisible = false">取消</b-button>\n    <b-button type="primary" @click="onConfirm">确定</b-button>\n  </template>\n</b-dialog>`],
-    ['Form', `<b-form ref="formRef" :model="form" :rules="rules" label-width="100px">\n  <b-form-item label="$X$" prop="name">\n    <b-input v-model="form.name" />\n  </b-form-item>\n</b-form>`],
-    // ---- 布局 / 容器 ----
-    ['Box', `<b-box padding-size="default" border>\n  $X$\n</b-box>`],
-    ['Panel', `<b-panel title="$X$">\n  <template #tool>\n    <b-button type="primary" link>更多</b-button>\n  </template>\n  内容\n</b-panel>`],
-    ['ToolBar', `<b-tool-bar>\n  <template #filter>\n    <b-col :span="6"><b-filter-item label="$X$" label-width="80"><b-input /></b-filter-item></b-col>\n  </template>\n  <template #tool>\n    <b-button type="primary" @click="onSearch">查询</b-button>\n  </template>\n</b-tool-bar>`],
-    ['FlexBox', `<b-flex-box :item-num="2" :item-config="config" height="300px">\n  <template #item-1>\n    <div class="pane">固定区域 1（50px）</div>\n  </template>\n  <template #item-2>\n    <div class="pane">弹性区域 2（flex: 1）</div>\n  </template>\n</b-flex-box>\n\n<script setup>\nimport { ref } from 'vue'\nconst config = ref([\n  { tag: 'item-1', isFixed: true, size: '50px', paddingSize: 'default' },\n  { tag: 'item-2', isFixed: false, size: '', paddingSize: 'default' },\n])\n</${'script'}>`],
-    ['FlexLine', `<b-flex-line left-width="50%">\n  <span>左区内容</span>\n  <template #right>\n    <b-button type="primary" link>$X$</b-button>\n  </template>\n</b-flex-line>`],
-    ['Divider', `<b-divider foldable title="折叠区" v-model="folded">\n  $X$\n</b-divider>`],
-    ['Navigation', `<b-navigation :routers="routers" />`],
-    // ---- 表格套件 ----
-    ['TableOnly', `<b-table-only\n  :table-data="rows"\n  :column-configs="columns"\n  :table-loading="loading"\n  height="320"\n/>`],
-    ['TableAsync', `<b-table-async\n  ref="tableRef"\n  :table-data="tableData"\n  :column-configs="columns"\n  :table-loading="loading"\n  :input="{ take: 20, draw: 1 }"\n  @query-change="handleQueryChange"\n/>`],
-    ['TableReport', `<b-table-report\n  :data="rows"\n  :columns="columns"\n  height="320"\n/>`],
-    ['TreeTable', `<b-tree-table\n  :data="rows"\n  :columns="columns"\n  row-key="id"\n  :tree-config="{ children: 'children' }"\n  height="360"\n/>`],
-    ['TableEdit', `<b-table-edit\n  ref="tableRef"\n  :column-configs="columns"\n  :table-data="rows"\n  :keyboard-config="{ enabled: true }"\n  :rules="{ name: [{ required: true, message: '名称必填' }] }"\n  height="320"\n>\n  <template #edit_name="{ row }">\n    <b-input v-model="row.name" size="small" />\n  </template>\n</b-table-edit>`],
-    // ---- 列表套件 ----
-    ['ListOnly', `<b-list-only :list-data="rows" height="240" fill wrap>\n  <template #item="{ row }">\n    <b-box>{{ row.$X$ }}</b-box>\n  </template>\n</b-list-only>`],
-    ['ListAsync', `<b-list-async\n  :list-data="listData"\n  item-key="id"\n  @reload="load"\n>\n  <template #item="{ row }">\n    <b-box>\n      <p>$X$</p>\n    </b-box>\n  </template>\n</b-list-async>`],
-    ['ListReport', `<b-list-report :list-data="rows" height="240">\n  <template #item="{ row }">\n    <b-box>{{ row.$X$ }}</b-box>\n  </template>\n</b-list-report>`],
-    // ---- 搜索系列 ----
-    ['SearchSelect', `<b-search-select\n  v-model="value"\n  @load="({ skip, take, keyword }, resolve) =>\n    searchApi({ keyword, skip, take }).then((r) => resolve(r.result))"\n/>`],
-    ['SearchTreeSelect', `<b-search-tree-select\n  v-model="value"\n  :data="roots"\n  :page-size="20"\n  searchable\n  :props="{ label: 'name', value: 'id' }"\n  style="width: 320px"\n  @load="onLoad"\n  @load-search="onSearch"\n/>`],
-    ['SearchTreePanel', `<b-search-tree-panel\n  v-model="value"\n  :data="roots"\n  :props="{ label: 'name', value: 'id' }"\n  @load="onLoad"\n/>`],
-    // ---- 其他高频 ----
-    ['LabelExtend', `<b-label-extend :content="text" placement="top" />`],
-    ['Collapse', `<b-collapse v-model="active">\n  <b-collapse-item title="$X$" name="1">内容</b-collapse-item>\n</b-collapse>`],
-    ['Transfer', `<b-transfer v-model="value" :data="transferData" :titles="['源', '目标']" filterable />`],
-    ['DateRange', `<b-date-range-picker\n  v-model="range"\n  type="daterange"\n  :shortcuts="['month', 'quarter', 'year']"\n  default-shortcut="month"\n/>`],
-    ['Message', `BMessage.success('$X$')`, CTX_SCRIPT],
-    // ---- TSX 形态（{{ slot: () => ... }} 双花括号插槽）----
-    ['GridTsx', `<b-grid\n  data={rows}\n  columns={columns}\n  height="360"\n  border\n>\n  {{\n    empty: () => <span>暂无记录</span>,\n  }}\n</b-grid>`, CTX_TSX],
-    ['TableAsyncTsx', `<b-table-async\n  ref={tableRef}\n  table-data={tableData}\n  column-configs={columns}\n  input={{ take: 20, draw: 1 }}\n  onQueryChange={handleQueryChange}\n/>`, CTX_TSX],
-    ['TableEditTsx', `<b-table-edit\n  ref={tableRef}\n  column-configs={columns}\n  table-data={rows}\n  height="320"\n>\n  {{\n    edit_name: ({ row }: any) => <b-input v-model={row.name} size="small" />,\n  }}\n</b-table-edit>`, CTX_TSX],
-    ['ListAsyncTsx', `<b-list-async\n  list-data={listData}\n  item-key="id"\n  height="320"\n>\n  {{\n    item: ({ row }: any) => (\n      <b-box>{row.materialName}</b-box>\n    ),\n  }}\n</b-list-async>`, CTX_TSX],
-    ['SearchSelectTsx', `<b-search-select\n  v-model={value}\n  load={({ skip, take, keyword }, resolve) =>\n    searchApi({ keyword, skip, take }).then((r) => resolve(r.result))\n  }\n/>`, CTX_TSX],
-    ['SearchTreeSelectTsx', `<b-search-tree-select\n  v-model={value}\n  data={roots}\n  page-size={20}\n  searchable\n  props={{ label: 'name', value: 'id' }}\n  style="width: 320px"\n  onLoad={(node, resolve) => loadChildren(node, resolve)}\n/>`, CTX_TSX],
-    ['FlexBoxTsx', `<b-flex-box\n  item-num={2}\n  item-config={[\n    { tag: 'item-1', isFixed: false, paddingSize: 'default' },\n    { tag: 'item-2', isFixed: true, size: '200px', paddingSize: 'default' },\n  ]}\n  height="280px"\n>\n  {{\n    "item-1": () => (<div class="pane pane-fluid">流体区（flex: 1）</div>),\n    "item-2": () => (<div class="pane pane-fixed">固定区 200px</div>),\n  }}\n</b-flex-box>`, CTX_TSX],
-    ['FlexLineTsx', `<b-flex-line :gap={10}>\n  {{\n    default: () => (<div class="demo-area">左区（默认 50%）</div>),\n    right: () => (<div class="demo-area">右区（占满剩余，右对齐）</div>),\n  }}\n</b-flex-line>`, CTX_TSX],
-    ['FilterItemTsx', `<b-filter-item label="项目名称" label-width={90}>\n  {{\n    default: ({ id }: any) => (<b-input id={id} placeholder="请输入项目名称" clearable />),\n  }}\n</b-filter-item>`, CTX_TSX],
-    ['BoxTsx', `<b-box padding-size="default" border>\n  {{\n    default: () => (<div>$X$</div>),\n  }}\n</b-box>`, CTX_TSX],
-  ]
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<templateSet group="BeaverUI">
-<!-- 自动生成：scripts/gen-plugin-data.mjs；数据快照 ${SNAPSHOT}
-     组名从 beaver-ui 改为 BeaverUI：规避 IDE 模板缓存（删除组后记入
-     deletedKeys，重装同名组不再加载，改组名即重新注册） -->
-${items.map(([n, v, c]) => T(n, v, c)).join('\n')}
-</templateSet>
-`
-}
+// 每个标签产出「标记形态 + TSX 形态」两份模板；源码、打印与校验见 live-templates.mjs
+const { xml: templatesXml, stats: templateStats } = buildLiveTemplates({
+  tagData,
+  directives,
+  memberName,
+  snapshot: SNAPSHOT,
+  // component.ts 位于 <仓库>/packages/beaver-ui/src，借仓库根 node_modules 里的 Vue / TypeScript 编译器
+  resolveRoot: path.resolve(componentTsPath, '..', '..', '..', '..'),
+})
 
 // ============ 写出 ============
 fs.mkdirSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'xml'), { recursive: true })
 fs.mkdirSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'document'), { recursive: true })
 fs.writeFileSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'xml', 'ElementTagConstant.java'), genTagConstant(), 'utf-8')
 fs.writeFileSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'document', 'DocumentConstant.java'), genDocConstant(), 'utf-8')
-fs.writeFileSync(path.join(OUT_DIR, 'resources', 'beaver.xml'), genTemplates(), 'utf-8')
+fs.writeFileSync(path.join(OUT_DIR, 'resources', 'beaver.xml'), templatesXml, 'utf-8')
 
 const totalAttrs = [...tagData.values()].reduce((n, d) => n + d.attrs.length, 0)
 const totalSlots = [...tagData.values()].reduce((n, d) => n + d.slots.length, 0)
 console.log(`generated: ElementTagConstant.java / DocumentConstant.java / beaver.xml`)
 console.log(`标签 ${tagData.size}｜属性 ${totalAttrs}｜插槽 ${totalSlots}｜全局指令 ${directives.length}`)
+console.log(
+  `Live Templates ${templateStats.total} 条：标记形态 ${templateStats.markup} / TSX 形态 ${templateStats.tsx} / 脚本 ${templateStats.script}` +
+    `（手工骨架 ${templateStats.curated}，自动骨架 ${templateStats.skeleton}）`,
+)

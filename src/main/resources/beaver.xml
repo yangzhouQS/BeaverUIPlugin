@@ -1,463 +1,1643 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templateSet group="BeaverUI">
-<!-- 自动生成：scripts/gen-plugin-data.mjs；数据快照 beaver-ui 1.0.1
+<!-- 自动生成：scripts/live-templates.mjs（经 gen-plugin-data.mjs 调用）；数据快照 beaver-ui 1.0.1
      组名从 beaver-ui 改为 BeaverUI：规避 IDE 模板缓存（删除组后记入
-     deletedKeys，重装同名组不再加载，改组名即重新注册） -->
-  <template name="bButton" value="&lt;b-button type=&quot;primary&quot;&gt;$X$&lt;/b-button&gt;" description="beaver-ui Button" toReformat="false" toShortenFQNames="true">
+     deletedKeys，重装同名组不再加载，改组名即重新注册）
+     换行必须写成 &#10;：XML 解析器会把属性值中的真实换行归一为空格 -->
+  <template name="bAlert" value="&lt;b-alert :title=&quot;$X$&quot; type=&quot;success&quot; show-icon /&gt;" description="b-alert 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bInput" value="&lt;b-input v-model=&quot;form.$X$&quot; placeholder=&quot;请输入&quot; clearable /&gt;" description="beaver-ui Input" toReformat="false" toShortenFQNames="true">
+  <template name="bAlertTsx" value="&lt;b-alert title={$X$} type=&quot;success&quot; show-icon /&gt;" description="b-alert 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bSelect" value="&lt;b-select v-model=&quot;form.$X$&quot; placeholder=&quot;请选择&quot; clearable /&gt;" description="beaver-ui Select" toReformat="false" toShortenFQNames="true">
+  <template name="bAnchor" value="&lt;b-anchor :offset=&quot;80&quot;&gt;&#10;  &lt;b-anchor-link href=&quot;#basic&quot; title=&quot;$X$&quot; /&gt;&#10;  &lt;b-anchor-link href=&quot;#advanced&quot; title=&quot;进阶&quot;&gt;&#10;    &lt;b-anchor-link href=&quot;#api&quot; title=&quot;API&quot; /&gt;&#10;  &lt;/b-anchor-link&gt;&#10;&lt;/b-anchor&gt;" description="b-anchor 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bSelectV2" value="&lt;b-select-v2 v-model=&quot;form.$X$&quot; :options=&quot;options&quot; placeholder=&quot;请选择&quot; filterable clearable /&gt;" description="beaver-ui SelectV2" toReformat="false" toShortenFQNames="true">
+  <template name="bAnchorTsx" value="&lt;b-anchor offset={80}&gt;&#10;  &lt;b-anchor-link href=&quot;#basic&quot; title=&quot;$X$&quot; /&gt;&#10;  &lt;b-anchor-link href=&quot;#advanced&quot; title=&quot;进阶&quot;&gt;&#10;    &lt;b-anchor-link href=&quot;#api&quot; title=&quot;API&quot; /&gt;&#10;  &lt;/b-anchor-link&gt;&#10;&lt;/b-anchor&gt;" description="b-anchor 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bCascader" value="&lt;b-cascader v-model=&quot;form.$X$&quot; :options=&quot;options&quot; :props=&quot;{ checkStrictly: true }&quot; clearable /&gt;" description="beaver-ui Cascader" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bAvatar" value="&lt;b-avatar :size=&quot;40&quot; :src=&quot;avatarUrl&quot;$END$ /&gt;" description="b-avatar 组件骨架" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTreeSelect" value="&lt;b-tree-select v-model=&quot;form.$X$&quot; :data=&quot;treeData&quot; :props=&quot;{ label: 'name' }&quot; clearable /&gt;" description="beaver-ui TreeSelect" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bAvatarTsx" value="&lt;b-avatar size={40} src={avatarUrl}$END$ /&gt;" description="b-avatar 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bDatePicker" value="&lt;b-date-picker v-model=&quot;form.$X$&quot; type=&quot;daterange&quot; start-placeholder=&quot;开始时间&quot; end-placeholder=&quot;结束时间&quot; /&gt;" description="beaver-ui DatePicker" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bBacktop" value="&lt;b-backtop :right=&quot;40&quot; :bottom=&quot;40&quot; :visibility-height=&quot;200&quot;$END$ /&gt;" description="b-backtop 组件骨架" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bDatePickerPanel" value="&lt;b-date-picker-panel v-model=&quot;date&quot; type=&quot;date&quot; /&gt;" description="beaver-ui DatePickerPanel" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bBacktopTsx" value="&lt;b-backtop right={40} bottom={40} visibility-height={200}$END$ /&gt;" description="b-backtop 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bCalendar" value="&lt;b-calendar v-model=&quot;date&quot; /&gt;" description="beaver-ui Calendar" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bBadge" value="&lt;b-badge :value=&quot;count&quot; :max=&quot;99&quot;&gt;&#10;  &lt;b-button&gt;消息&lt;/b-button&gt;&#10;&lt;/b-badge&gt;" description="b-badge 组件骨架" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bDialog" value="&lt;b-dialog v-model=&quot;dialogVisible&quot; title=&quot;$X$&quot; width=&quot;600px&quot;&gt;
-  &lt;template #footer&gt;
-    &lt;b-button @click=&quot;dialogVisible = false&quot;&gt;取消&lt;/b-button&gt;
-    &lt;b-button type=&quot;primary&quot; @click=&quot;onConfirm&quot;&gt;确定&lt;/b-button&gt;
-  &lt;/template&gt;
-&lt;/b-dialog&gt;" description="beaver-ui Dialog" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bBadgeTsx" value="&lt;b-badge value={count} max={99}&gt;&#10;  &lt;b-button&gt;消息&lt;/b-button&gt;&#10;&lt;/b-badge&gt;" description="b-badge 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bForm" value="&lt;b-form ref=&quot;formRef&quot; :model=&quot;form&quot; :rules=&quot;rules&quot; label-width=&quot;100px&quot;&gt;
-  &lt;b-form-item label=&quot;$X$&quot; prop=&quot;name&quot;&gt;
-    &lt;b-input v-model=&quot;form.name&quot; /&gt;
-  &lt;/b-form-item&gt;
-&lt;/b-form&gt;" description="beaver-ui Form" toReformat="false" toShortenFQNames="true">
+  <template name="bBox" value="&lt;b-box padding-size=&quot;default&quot; border&gt;$X$&lt;/b-box&gt;" description="b-box 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bBox" value="&lt;b-box padding-size=&quot;default&quot; border&gt;
-  $X$
-&lt;/b-box&gt;" description="beaver-ui Box" toReformat="false" toShortenFQNames="true">
+  <template name="bBoxTsx" value="&lt;b-box padding-size=&quot;default&quot; border&gt;$X$&lt;/b-box&gt;" description="b-box 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bPanel" value="&lt;b-panel title=&quot;$X$&quot;&gt;
-  &lt;template #tool&gt;
-    &lt;b-button type=&quot;primary&quot; link&gt;更多&lt;/b-button&gt;
-  &lt;/template&gt;
-  内容
-&lt;/b-panel&gt;" description="beaver-ui Panel" toReformat="false" toShortenFQNames="true">
+  <template name="bBreadcrumb" value="&lt;b-breadcrumb separator=&quot;/&quot;&gt;&#10;  &lt;b-breadcrumb-item to=&quot;/&quot;&gt;首页&lt;/b-breadcrumb-item&gt;&#10;  &lt;b-breadcrumb-item to=&quot;/list&quot;&gt;$X$&lt;/b-breadcrumb-item&gt;&#10;  &lt;b-breadcrumb-item&gt;详情&lt;/b-breadcrumb-item&gt;&#10;&lt;/b-breadcrumb&gt;" description="b-breadcrumb 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bToolBar" value="&lt;b-tool-bar&gt;
-  &lt;template #filter&gt;
-    &lt;b-col :span=&quot;6&quot;&gt;&lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80&quot;&gt;&lt;b-input /&gt;&lt;/b-filter-item&gt;&lt;/b-col&gt;
-  &lt;/template&gt;
-  &lt;template #tool&gt;
-    &lt;b-button type=&quot;primary&quot; @click=&quot;onSearch&quot;&gt;查询&lt;/b-button&gt;
-  &lt;/template&gt;
-&lt;/b-tool-bar&gt;" description="beaver-ui ToolBar" toReformat="false" toShortenFQNames="true">
+  <template name="bBreadcrumbTsx" value="&lt;b-breadcrumb separator=&quot;/&quot;&gt;&#10;  &lt;b-breadcrumb-item to=&quot;/&quot;&gt;首页&lt;/b-breadcrumb-item&gt;&#10;  &lt;b-breadcrumb-item to=&quot;/list&quot;&gt;$X$&lt;/b-breadcrumb-item&gt;&#10;  &lt;b-breadcrumb-item&gt;详情&lt;/b-breadcrumb-item&gt;&#10;&lt;/b-breadcrumb&gt;" description="b-breadcrumb 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bFlexBox" value="&lt;b-flex-box :item-num=&quot;2&quot; :item-config=&quot;config&quot; height=&quot;300px&quot;&gt;
-  &lt;template #item-1&gt;
-    &lt;div class=&quot;pane&quot;&gt;固定区域 1（50px）&lt;/div&gt;
-  &lt;/template&gt;
-  &lt;template #item-2&gt;
-    &lt;div class=&quot;pane&quot;&gt;弹性区域 2（flex: 1）&lt;/div&gt;
-  &lt;/template&gt;
-&lt;/b-flex-box&gt;
-
-&lt;script setup&gt;
-import { ref } from 'vue'
-const config = ref([
-  { tag: 'item-1', isFixed: true, size: '50px', paddingSize: 'default' },
-  { tag: 'item-2', isFixed: false, size: '', paddingSize: 'default' },
-])
-&lt;/script&gt;" description="beaver-ui FlexBox" toReformat="false" toShortenFQNames="true">
+  <template name="bButton" value="&lt;b-button type=&quot;primary&quot;&gt;$X$&lt;/b-button&gt;" description="b-button 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bFlexLine" value="&lt;b-flex-line left-width=&quot;50%&quot;&gt;
-  &lt;span&gt;左区内容&lt;/span&gt;
-  &lt;template #right&gt;
-    &lt;b-button type=&quot;primary&quot; link&gt;$X$&lt;/b-button&gt;
-  &lt;/template&gt;
-&lt;/b-flex-line&gt;" description="beaver-ui FlexLine" toReformat="false" toShortenFQNames="true">
+  <template name="bButtonTsx" value="&lt;b-button type=&quot;primary&quot;&gt;$X$&lt;/b-button&gt;" description="b-button 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bDivider" value="&lt;b-divider foldable title=&quot;折叠区&quot; v-model=&quot;folded&quot;&gt;
-  $X$
-&lt;/b-divider&gt;" description="beaver-ui Divider" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bCalendar" value="&lt;b-calendar v-model=&quot;date&quot;$END$ /&gt;" description="b-calendar 组件骨架" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bNavigation" value="&lt;b-navigation :routers=&quot;routers&quot; /&gt;" description="beaver-ui Navigation" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bCalendarTsx" value="&lt;b-calendar v-model={date}$END$ /&gt;" description="b-calendar 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTableOnly" value="&lt;b-table-only
-  :table-data=&quot;rows&quot;
-  :column-configs=&quot;columns&quot;
-  :table-loading=&quot;loading&quot;
-  height=&quot;320&quot;
-/&gt;" description="beaver-ui TableOnly" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bCarousel" value="&lt;b-carousel height=&quot;200px&quot; indicator-position=&quot;outside&quot;&gt;&#10;  &lt;b-carousel-item v-for=&quot;item in banners&quot; :key=&quot;item.id&quot;&gt;&#10;    &lt;img :src=&quot;item.url&quot; style=&quot;width: 100%; height: 100%; object-fit: cover&quot; /&gt;&#10;  &lt;/b-carousel-item&gt;&#10;&lt;/b-carousel&gt;" description="b-carousel 组件骨架" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTableAsync" value="&lt;b-table-async
-  ref=&quot;tableRef&quot;
-  :table-data=&quot;tableData&quot;
-  :column-configs=&quot;columns&quot;
-  :table-loading=&quot;loading&quot;
-  :input=&quot;{ take: 20, draw: 1 }&quot;
-  @query-change=&quot;handleQueryChange&quot;
-/&gt;" description="beaver-ui TableAsync" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bCarouselTsx" value="&lt;b-carousel height=&quot;200px&quot; indicator-position=&quot;outside&quot;&gt;&#10;  {banners.map((item) =&gt; (&#10;    &lt;b-carousel-item key={item.id}&gt;&#10;      &lt;img&#10;        src={item.url}&#10;        style=&quot;width: 100%; height: 100%; object-fit: cover&quot;&#10;      /&gt;&#10;    &lt;/b-carousel-item&gt;&#10;  ))}&#10;&lt;/b-carousel&gt;" description="b-carousel 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTableReport" value="&lt;b-table-report
-  :data=&quot;rows&quot;
-  :columns=&quot;columns&quot;
-  height=&quot;320&quot;
-/&gt;" description="beaver-ui TableReport" toReformat="false" toShortenFQNames="true">
+  <template name="bCascader" value="&lt;b-cascader&#10;  v-model=&quot;form.$X$&quot;&#10;  :options=&quot;options&quot;&#10;  :props=&quot;{ checkStrictly: true }&quot;&#10;  clearable&#10;/&gt;" description="b-cascader 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTreeTable" value="&lt;b-tree-table
-  :data=&quot;rows&quot;
-  :columns=&quot;columns&quot;
-  row-key=&quot;id&quot;
-  :tree-config=&quot;{ children: 'children' }&quot;
-  height=&quot;360&quot;
-/&gt;" description="beaver-ui TreeTable" toReformat="false" toShortenFQNames="true">
+  <template name="bCascaderTsx" value="&lt;b-cascader&#10;  v-model={form.$X$}&#10;  options={options}&#10;  props={{ checkStrictly: true }}&#10;  clearable&#10;/&gt;" description="b-cascader 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTableEdit" value="&lt;b-table-edit
-  ref=&quot;tableRef&quot;
-  :column-configs=&quot;columns&quot;
-  :table-data=&quot;rows&quot;
-  :keyboard-config=&quot;{ enabled: true }&quot;
-  :rules=&quot;{ name: [{ required: true, message: '名称必填' }] }&quot;
-  height=&quot;320&quot;
-&gt;
-  &lt;template #edit_name=&quot;{ row }&quot;&gt;
-    &lt;b-input v-model=&quot;row.name&quot; size=&quot;small&quot; /&gt;
-  &lt;/template&gt;
-&lt;/b-table-edit&gt;" description="beaver-ui TableEdit" toReformat="false" toShortenFQNames="true">
+  <template name="bCheckbox" value="&lt;b-checkbox v-model=&quot;form.$X$&quot;&gt;记住我&lt;/b-checkbox&gt;" description="b-checkbox 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bListOnly" value="&lt;b-list-only :list-data=&quot;rows&quot; height=&quot;240&quot; fill wrap&gt;
-  &lt;template #item=&quot;{ row }&quot;&gt;
-    &lt;b-box&gt;{{ row.$X$ }}&lt;/b-box&gt;
-  &lt;/template&gt;
-&lt;/b-list-only&gt;" description="beaver-ui ListOnly" toReformat="false" toShortenFQNames="true">
+  <template name="bCheckboxTsx" value="&lt;b-checkbox v-model={form.$X$}&gt;记住我&lt;/b-checkbox&gt;" description="b-checkbox 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bListAsync" value="&lt;b-list-async
-  :list-data=&quot;listData&quot;
-  item-key=&quot;id&quot;
-  @reload=&quot;load&quot;
-&gt;
-  &lt;template #item=&quot;{ row }&quot;&gt;
-    &lt;b-box&gt;
-      &lt;p&gt;$X$&lt;/p&gt;
-    &lt;/b-box&gt;
-  &lt;/template&gt;
-&lt;/b-list-async&gt;" description="beaver-ui ListAsync" toReformat="false" toShortenFQNames="true">
+  <template name="bCollapse" value="&lt;b-collapse v-model=&quot;activeNames&quot;&gt;&#10;  &lt;b-collapse-item title=&quot;$X$&quot; name=&quot;1&quot;&gt;内容&lt;/b-collapse-item&gt;&#10;&lt;/b-collapse&gt;" description="b-collapse 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bListReport" value="&lt;b-list-report :list-data=&quot;rows&quot; height=&quot;240&quot;&gt;
-  &lt;template #item=&quot;{ row }&quot;&gt;
-    &lt;b-box&gt;{{ row.$X$ }}&lt;/b-box&gt;
-  &lt;/template&gt;
-&lt;/b-list-report&gt;" description="beaver-ui ListReport" toReformat="false" toShortenFQNames="true">
+  <template name="bCollapseTsx" value="&lt;b-collapse v-model={activeNames}&gt;&#10;  &lt;b-collapse-item title=&quot;$X$&quot; name=&quot;1&quot;&gt;内容&lt;/b-collapse-item&gt;&#10;&lt;/b-collapse&gt;" description="b-collapse 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bSearchSelect" value="&lt;b-search-select
-  v-model=&quot;value&quot;
-  @load=&quot;({ skip, take, keyword }, resolve) =&gt;
-    searchApi({ keyword, skip, take }).then((r) =&gt; resolve(r.result))&quot;
-/&gt;" description="beaver-ui SearchSelect" toReformat="false" toShortenFQNames="true">
+  <template name="bColorPickerPanel" value="&lt;b-color-picker-panel v-model=&quot;form.$X$&quot;$END$ /&gt;" description="b-color-picker-panel 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bSearchTreeSelect" value="&lt;b-search-tree-select
-  v-model=&quot;value&quot;
-  :data=&quot;roots&quot;
-  :page-size=&quot;20&quot;
-  searchable
-  :props=&quot;{ label: 'name', value: 'id' }&quot;
-  style=&quot;width: 320px&quot;
-  @load=&quot;onLoad&quot;
-  @load-search=&quot;onSearch&quot;
-/&gt;" description="beaver-ui SearchTreeSelect" toReformat="false" toShortenFQNames="true">
+  <template name="bColorPickerPanelTsx" value="&lt;b-color-picker-panel v-model={form.$X$}$END$ /&gt;" description="b-color-picker-panel 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bSearchTreePanel" value="&lt;b-search-tree-panel
-  v-model=&quot;value&quot;
-  :data=&quot;roots&quot;
-  :props=&quot;{ label: 'name', value: 'id' }&quot;
-  @load=&quot;onLoad&quot;
-/&gt;" description="beaver-ui SearchTreePanel" toReformat="false" toShortenFQNames="true">
+  <template name="bColorPicker" value="&lt;b-color-picker v-model=&quot;form.$X$&quot; show-alpha$END$ /&gt;" description="b-color-picker 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bLabelExtend" value="&lt;b-label-extend :content=&quot;text&quot; placement=&quot;top&quot; /&gt;" description="beaver-ui LabelExtend" toReformat="false" toShortenFQNames="true">
+  <template name="bColorPickerTsx" value="&lt;b-color-picker v-model={form.$X$} show-alpha$END$ /&gt;" description="b-color-picker 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bCollapse" value="&lt;b-collapse v-model=&quot;active&quot;&gt;
-  &lt;b-collapse-item title=&quot;$X$&quot; name=&quot;1&quot;&gt;内容&lt;/b-collapse-item&gt;
-&lt;/b-collapse&gt;" description="beaver-ui Collapse" toReformat="false" toShortenFQNames="true">
+  <template name="bConfigProvider" value="&lt;b-config-provider :locale=&quot;zhCn&quot; size=&quot;default&quot; :z-index=&quot;3000&quot;&gt;&#10;  $X$&#10;&lt;/b-config-provider&gt;" description="b-config-provider 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTransfer" value="&lt;b-transfer v-model=&quot;value&quot; :data=&quot;transferData&quot; :titles=&quot;['源', '目标']&quot; filterable /&gt;" description="beaver-ui Transfer" toReformat="false" toShortenFQNames="true">
+  <template name="bConfigProviderTsx" value="&lt;b-config-provider locale={zhCn} size=&quot;default&quot; z-index={3000}&gt;&#10;  $X$&#10;&lt;/b-config-provider&gt;" description="b-config-provider 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bDateRange" value="&lt;b-date-range-picker
-  v-model=&quot;range&quot;
-  type=&quot;daterange&quot;
-  :shortcuts=&quot;['month', 'quarter', 'year']&quot;
-  default-shortcut=&quot;month&quot;
-/&gt;" description="beaver-ui DateRange" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bDatePickerPanel" value="&lt;b-date-picker-panel v-model=&quot;date&quot; type=&quot;date&quot;$END$ /&gt;" description="b-date-picker-panel 组件骨架" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="HTML" value="true"/><option name="XML" value="true"/><option name="VUE_TEMPLATE" value="true"/><option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bMessage" value="BMessage.success('$X$')" description="beaver-ui Message" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bDatePickerPanelTsx" value="&lt;b-date-picker-panel v-model={date} type=&quot;date&quot;$END$ /&gt;" description="b-date-picker-panel 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="VUE_SCRIPT" value="true"/><option name="TS_STATEMENT" value="true"/><option name="TS_TOP_LEVEL_STATEMENT" value="true"/><option name="JS_STATEMENT" value="true"/><option name="JS_TOP_LEVEL_STATEMENT" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bGridTsx" value="&lt;b-grid
-  data={rows}
-  columns={columns}
-  height=&quot;360&quot;
-  border
-&gt;
-  {{
-    empty: () =&gt; &lt;span&gt;暂无记录&lt;/span&gt;,
-  }}
-&lt;/b-grid&gt;" description="beaver-ui GridTsx" toReformat="false" toShortenFQNames="true">
+  <template name="bDatePicker" value="&lt;b-date-picker&#10;  v-model=&quot;form.$X$&quot;&#10;  type=&quot;daterange&quot;&#10;  start-placeholder=&quot;开始时间&quot;&#10;  end-placeholder=&quot;结束时间&quot;&#10;/&gt;" description="b-date-picker 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTableAsyncTsx" value="&lt;b-table-async
-  ref={tableRef}
-  table-data={tableData}
-  column-configs={columns}
-  input={{ take: 20, draw: 1 }}
-  onQueryChange={handleQueryChange}
-/&gt;" description="beaver-ui TableAsyncTsx" toReformat="false" toShortenFQNames="true">
+  <template name="bDatePickerTsx" value="&lt;b-date-picker&#10;  v-model={form.$X$}&#10;  type=&quot;daterange&quot;&#10;  start-placeholder=&quot;开始时间&quot;&#10;  end-placeholder=&quot;结束时间&quot;&#10;/&gt;" description="b-date-picker 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTableEditTsx" value="&lt;b-table-edit
-  ref={tableRef}
-  column-configs={columns}
-  table-data={rows}
-  height=&quot;320&quot;
-&gt;
-  {{
-    edit_name: ({ row }: any) =&gt; &lt;b-input v-model={row.name} size=&quot;small&quot; /&gt;,
-  }}
-&lt;/b-table-edit&gt;" description="beaver-ui TableEditTsx" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bDateRangePicker" value="&lt;b-date-range-picker&#10;  v-model=&quot;range&quot;&#10;  :shortcuts=&quot;['month', 'quarter', 'year']&quot;&#10;  default-shortcut=&quot;month&quot;&#10;/&gt;" description="b-date-range-picker 组件骨架" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bListAsyncTsx" value="&lt;b-list-async
-  list-data={listData}
-  item-key=&quot;id&quot;
-  height=&quot;320&quot;
-&gt;
-  {{
-    item: ({ row }: any) =&gt; (
-      &lt;b-box&gt;{row.materialName}&lt;/b-box&gt;
-    ),
-  }}
-&lt;/b-list-async&gt;" description="beaver-ui ListAsyncTsx" toReformat="false" toShortenFQNames="true">
-    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+  <template name="bDateRangePickerTsx" value="&lt;b-date-range-picker&#10;  v-model={range}&#10;  shortcuts={['month', 'quarter', 'year']}&#10;  default-shortcut=&quot;month&quot;&#10;/&gt;" description="b-date-range-picker 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bSearchSelectTsx" value="&lt;b-search-select
-  v-model={value}
-  load={({ skip, take, keyword }, resolve) =&gt;
-    searchApi({ keyword, skip, take }).then((r) =&gt; resolve(r.result))
-  }
-/&gt;" description="beaver-ui SearchSelectTsx" toReformat="false" toShortenFQNames="true">
+  <template name="bDialog" value="&lt;b-dialog v-model=&quot;dialogVisible&quot; title=&quot;$X$&quot; width=&quot;600px&quot;&gt;&#10;  &lt;p&gt;对话框内容&lt;/p&gt;&#10;  &lt;template #footer&gt;&#10;    &lt;b-button @click=&quot;dialogVisible = false&quot;&gt;取消&lt;/b-button&gt;&#10;    &lt;b-button type=&quot;primary&quot; @click=&quot;onConfirm&quot;&gt;确定&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-dialog&gt;" description="b-dialog 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bSearchTreeSelectTsx" value="&lt;b-search-tree-select
-  v-model={value}
-  data={roots}
-  page-size={20}
-  searchable
-  props={{ label: 'name', value: 'id' }}
-  style=&quot;width: 320px&quot;
-  onLoad={(node, resolve) =&gt; loadChildren(node, resolve)}
-/&gt;" description="beaver-ui SearchTreeSelectTsx" toReformat="false" toShortenFQNames="true">
+  <template name="bDialogTsx" value="&lt;b-dialog v-model={dialogVisible} title=&quot;$X$&quot; width=&quot;600px&quot;&gt;&#10;  {{&#10;    default: () =&gt; &lt;p&gt;对话框内容&lt;/p&gt;,&#10;    footer: () =&gt; (&#10;      &lt;&gt;&#10;        &lt;b-button onClick={() =&gt; (dialogVisible = false)}&gt;取消&lt;/b-button&gt;&#10;        &lt;b-button type=&quot;primary&quot; onClick={onConfirm}&gt;确定&lt;/b-button&gt;&#10;      &lt;/&gt;&#10;    ),&#10;  }}&#10;&lt;/b-dialog&gt;" description="b-dialog 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bFlexBoxTsx" value="&lt;b-flex-box
-  item-num={2}
-  item-config={[
-    { tag: 'item-1', isFixed: false, paddingSize: 'default' },
-    { tag: 'item-2', isFixed: true, size: '200px', paddingSize: 'default' },
-  ]}
-  height=&quot;280px&quot;
-&gt;
-  {{
-    &quot;item-1&quot;: () =&gt; (&lt;div class=&quot;pane pane-fluid&quot;&gt;流体区（flex: 1）&lt;/div&gt;),
-    &quot;item-2&quot;: () =&gt; (&lt;div class=&quot;pane pane-fixed&quot;&gt;固定区 200px&lt;/div&gt;),
-  }}
-&lt;/b-flex-box&gt;" description="beaver-ui FlexBoxTsx" toReformat="false" toShortenFQNames="true">
+  <template name="bDivider" value="&lt;b-divider v-model=&quot;folded&quot; foldable title=&quot;折叠区&quot;&gt;$X$&lt;/b-divider&gt;" description="b-divider 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bFlexLineTsx" value="&lt;b-flex-line :gap={10}&gt;
-  {{
-    default: () =&gt; (&lt;div class=&quot;demo-area&quot;&gt;左区（默认 50%）&lt;/div&gt;),
-    right: () =&gt; (&lt;div class=&quot;demo-area&quot;&gt;右区（占满剩余，右对齐）&lt;/div&gt;),
-  }}
-&lt;/b-flex-line&gt;" description="beaver-ui FlexLineTsx" toReformat="false" toShortenFQNames="true">
+  <template name="bDividerTsx" value="&lt;b-divider v-model={folded} foldable title=&quot;折叠区&quot;&gt;$X$&lt;/b-divider&gt;" description="b-divider 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bFilterItemTsx" value="&lt;b-filter-item label=&quot;项目名称&quot; label-width={90}&gt;
-  {{
-    default: ({ id }: any) =&gt; (&lt;b-input id={id} placeholder=&quot;请输入项目名称&quot; clearable /&gt;),
-  }}
-&lt;/b-filter-item&gt;" description="beaver-ui FilterItemTsx" toReformat="false" toShortenFQNames="true">
+  <template name="bDrawer" value="&lt;b-drawer v-model=&quot;drawerVisible&quot; title=&quot;$X$&quot; size=&quot;480px&quot; direction=&quot;rtl&quot;&gt;&#10;  &lt;p&gt;抽屉内容&lt;/p&gt;&#10;  &lt;template #footer&gt;&#10;    &lt;b-button @click=&quot;drawerVisible = false&quot;&gt;取消&lt;/b-button&gt;&#10;    &lt;b-button type=&quot;primary&quot; @click=&quot;onConfirm&quot;&gt;确定&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-drawer&gt;" description="b-drawer 组件骨架" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bBoxTsx" value="&lt;b-box padding-size=&quot;default&quot; border&gt;
-  {{
-    default: () =&gt; (&lt;div&gt;$X$&lt;/div&gt;),
-  }}
-&lt;/b-box&gt;" description="beaver-ui BoxTsx" toReformat="false" toShortenFQNames="true">
+  <template name="bDrawerTsx" value="&lt;b-drawer v-model={drawerVisible} title=&quot;$X$&quot; size=&quot;480px&quot; direction=&quot;rtl&quot;&gt;&#10;  {{&#10;    default: () =&gt; &lt;p&gt;抽屉内容&lt;/p&gt;,&#10;    footer: () =&gt; (&#10;      &lt;&gt;&#10;        &lt;b-button onClick={() =&gt; (drawerVisible = false)}&gt;取消&lt;/b-button&gt;&#10;        &lt;b-button type=&quot;primary&quot; onClick={onConfirm}&gt;确定&lt;/b-button&gt;&#10;      &lt;/&gt;&#10;    ),&#10;  }}&#10;&lt;/b-drawer&gt;" description="b-drawer 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
-      <option name="TSX_HTML" value="true"/><option name="JSX_HTML" value="true"/><option name="VUE_SCRIPT" value="true"/>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bDropdown" value="&lt;b-dropdown trigger=&quot;click&quot; @command=&quot;handleCommand&quot;&gt;&#10;  &lt;b-button type=&quot;primary&quot;&gt;更多操作&lt;/b-button&gt;&#10;  &lt;template #dropdown&gt;&#10;    &lt;b-dropdown-menu&gt;&#10;      &lt;b-dropdown-item command=&quot;edit&quot;&gt;编辑&lt;/b-dropdown-item&gt;&#10;      &lt;b-dropdown-item command=&quot;delete&quot; divided&gt;删除&lt;/b-dropdown-item&gt;&#10;    &lt;/b-dropdown-menu&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-dropdown&gt;" description="b-dropdown 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bDropdownTsx" value="&lt;b-dropdown trigger=&quot;click&quot; onCommand={handleCommand}&gt;&#10;  {{&#10;    default: () =&gt; &lt;b-button type=&quot;primary&quot;&gt;更多操作&lt;/b-button&gt;,&#10;    dropdown: () =&gt; (&#10;      &lt;b-dropdown-menu&gt;&#10;        &lt;b-dropdown-item command=&quot;edit&quot;&gt;编辑&lt;/b-dropdown-item&gt;&#10;        &lt;b-dropdown-item command=&quot;delete&quot; divided&gt;删除&lt;/b-dropdown-item&gt;&#10;      &lt;/b-dropdown-menu&gt;&#10;    ),&#10;  }}&#10;&lt;/b-dropdown&gt;" description="b-dropdown 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bEmpty" value="&lt;b-empty description=&quot;$X$&quot; :image-size=&quot;80&quot; /&gt;" description="b-empty 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bEmptyTsx" value="&lt;b-empty description=&quot;$X$&quot; image-size={80} /&gt;" description="b-empty 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bFilterItem" value="&lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80px&quot;&gt;&#10;  &lt;template #default=&quot;{ id }&quot;&gt;&#10;    &lt;b-input :id=&quot;id&quot; v-model=&quot;form.keyword&quot; placeholder=&quot;请输入&quot; clearable /&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-filter-item&gt;" description="b-filter-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bFilterItemTsx" value="&lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80px&quot;&gt;&#10;  {{&#10;    default: ({ id }) =&gt; (&#10;      &lt;b-input id={id} v-model={form.keyword} placeholder=&quot;请输入&quot; clearable /&gt;&#10;    ),&#10;  }}&#10;&lt;/b-filter-item&gt;" description="b-filter-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bFlexBox" value="&lt;b-flex-box&#10;  :item-num=&quot;2&quot;&#10;  :item-config=&quot;[&#10;    { tag: 'item-1', isFixed: false, paddingSize: 'default' },&#10;    { tag: 'item-2', isFixed: true, size: '200px', paddingSize: 'default' },&#10;  ]&quot;&#10;  height=&quot;280px&quot;&#10;&gt;&#10;  &lt;template #item-1&gt;&#10;    &lt;div class=&quot;pane pane-fluid&quot;&gt;流体区（flex: 1）&lt;/div&gt;&#10;  &lt;/template&gt;&#10;  &lt;template #item-2&gt;&#10;    &lt;div class=&quot;pane pane-fixed&quot;&gt;固定区 200px&lt;/div&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-flex-box&gt;" description="b-flex-box 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bFlexBoxTsx" value="&lt;b-flex-box&#10;  item-num={2}&#10;  item-config={[&#10;    { tag: 'item-1', isFixed: false, paddingSize: 'default' },&#10;    { tag: 'item-2', isFixed: true, size: '200px', paddingSize: 'default' },&#10;  ]}&#10;  height=&quot;280px&quot;&#10;&gt;&#10;  {{&#10;    &quot;item-1&quot;: () =&gt; &lt;div class=&quot;pane pane-fluid&quot;&gt;流体区（flex: 1）&lt;/div&gt;,&#10;    &quot;item-2&quot;: () =&gt; &lt;div class=&quot;pane pane-fixed&quot;&gt;固定区 200px&lt;/div&gt;,&#10;  }}&#10;&lt;/b-flex-box&gt;" description="b-flex-box 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bFlexLine" value="&lt;b-flex-line left-width=&quot;50%&quot;&gt;&#10;  &lt;span&gt;左区内容&lt;/span&gt;&#10;  &lt;template #right&gt;&#10;    &lt;b-button type=&quot;primary&quot; link&gt;$X$&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-flex-line&gt;" description="b-flex-line 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bFlexLineTsx" value="&lt;b-flex-line left-width=&quot;50%&quot;&gt;&#10;  {{&#10;    default: () =&gt; &lt;span&gt;左区内容&lt;/span&gt;,&#10;    right: () =&gt; &lt;b-button type=&quot;primary&quot; link&gt;$X$&lt;/b-button&gt;,&#10;  }}&#10;&lt;/b-flex-line&gt;" description="b-flex-line 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bForm" value="&lt;b-form ref=&quot;formRef&quot; :model=&quot;form&quot; :rules=&quot;rules&quot; label-width=&quot;100px&quot;&gt;&#10;  &lt;b-form-item label=&quot;$X$&quot; prop=&quot;name&quot;&gt;&#10;    &lt;b-input v-model=&quot;form.name&quot; placeholder=&quot;请输入&quot; clearable /&gt;&#10;  &lt;/b-form-item&gt;&#10;  &lt;b-form-item&gt;&#10;    &lt;b-button type=&quot;primary&quot; @click=&quot;handleSubmit&quot;&gt;提交&lt;/b-button&gt;&#10;    &lt;b-button @click=&quot;handleReset&quot;&gt;重置&lt;/b-button&gt;&#10;  &lt;/b-form-item&gt;&#10;&lt;/b-form&gt;" description="b-form 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bFormTsx" value="&lt;b-form ref={formRef} model={form} rules={rules} label-width=&quot;100px&quot;&gt;&#10;  &lt;b-form-item label=&quot;$X$&quot; prop=&quot;name&quot;&gt;&#10;    &lt;b-input v-model={form.name} placeholder=&quot;请输入&quot; clearable /&gt;&#10;  &lt;/b-form-item&gt;&#10;  &lt;b-form-item&gt;&#10;    &lt;b-button type=&quot;primary&quot; onClick={handleSubmit}&gt;提交&lt;/b-button&gt;&#10;    &lt;b-button onClick={handleReset}&gt;重置&lt;/b-button&gt;&#10;  &lt;/b-form-item&gt;&#10;&lt;/b-form&gt;" description="b-form 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bGrid" value="&lt;b-grid :data=&quot;rows&quot; :columns=&quot;columns&quot; height=&quot;360&quot; border&gt;&#10;  &lt;template #empty&gt;&#10;    &lt;span&gt;暂无记录&lt;/span&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-grid&gt;" description="b-grid 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bGridTsx" value="&lt;b-grid data={rows} columns={columns} height=&quot;360&quot; border&gt;&#10;  {{&#10;    empty: () =&gt; &lt;span&gt;暂无记录&lt;/span&gt;,&#10;  }}&#10;&lt;/b-grid&gt;" description="b-grid 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bIcon" value="&lt;b-icon :size=&quot;16&quot;&gt;&#10;  &lt;Search /&gt;&#10;&lt;/b-icon&gt;" description="b-icon 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bIconTsx" value="&lt;b-icon size={16}&gt;&#10;  &lt;Search /&gt;&#10;&lt;/b-icon&gt;" description="b-icon 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bImage" value="&lt;b-image :src=&quot;imageUrl&quot; fit=&quot;cover&quot; style=&quot;width: 120px; height: 120px&quot;&gt;&#10;  &lt;template #placeholder&gt;&#10;    &lt;div class=&quot;image-slot&quot;&gt;加载中…&lt;/div&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-image&gt;" description="b-image 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bImageTsx" value="&lt;b-image src={imageUrl} fit=&quot;cover&quot; style=&quot;width: 120px; height: 120px&quot;&gt;&#10;  {{&#10;    placeholder: () =&gt; &lt;div class=&quot;image-slot&quot;&gt;加载中…&lt;/div&gt;,&#10;  }}&#10;&lt;/b-image&gt;" description="b-image 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bInputNumber" value="&lt;b-input-number v-model=&quot;form.$X$&quot; :min=&quot;0&quot; controls-position=&quot;right&quot; /&gt;" description="b-input-number 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bInputNumberTsx" value="&lt;b-input-number v-model={form.$X$} min={0} controls-position=&quot;right&quot; /&gt;" description="b-input-number 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bInputTag" value="&lt;b-input-tag v-model=&quot;form.$X$&quot; placeholder=&quot;请输入后回车&quot; /&gt;" description="b-input-tag 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bInputTagTsx" value="&lt;b-input-tag v-model={form.$X$} placeholder=&quot;请输入后回车&quot; /&gt;" description="b-input-tag 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bInput" value="&lt;b-input v-model=&quot;form.$X$&quot; placeholder=&quot;请输入&quot; clearable /&gt;" description="b-input 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bInputTsx" value="&lt;b-input v-model={form.$X$} placeholder=&quot;请输入&quot; clearable /&gt;" description="b-input 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bLabelExtend" value="&lt;b-label-extend :content=&quot;text&quot; placement=&quot;top&quot;$END$ /&gt;" description="b-label-extend 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bLabelExtendTsx" value="&lt;b-label-extend content={text} placement=&quot;top&quot;$END$ /&gt;" description="b-label-extend 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bLink" value="&lt;b-link type=&quot;primary&quot; :underline=&quot;false&quot;&gt;$X$&lt;/b-link&gt;" description="b-link 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bLinkTsx" value="&lt;b-link type=&quot;primary&quot; underline={false}&gt;$X$&lt;/b-link&gt;" description="b-link 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bList" value="&lt;b-list&#10;  :data=&quot;items&quot;&#10;  item-key=&quot;id&quot;&#10;  mode=&quot;async&quot;&#10;  :pager-config=&quot;{ pageSize: 20, pageSizes: [10, 20, 50] }&quot;&#10;  :loading=&quot;loading&quot;&#10;  @query-change=&quot;fetchPage&quot;&#10;&gt;&#10;  &lt;template #item=&quot;{ row, index }&quot;&gt;&#10;    &lt;div&gt;#{{ index }} {{ row.name }}&lt;/div&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-list&gt;" description="b-list 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bListTsx" value="&lt;b-list&#10;  data={items}&#10;  item-key=&quot;id&quot;&#10;  mode=&quot;async&quot;&#10;  pager-config={{ pageSize: 20, pageSizes: [10, 20, 50] }}&#10;  loading={loading}&#10;  onQueryChange={fetchPage}&#10;&gt;&#10;  {{&#10;    item: ({ row, index }) =&gt; &lt;div&gt;#{index} {row.name}&lt;/div&gt;,&#10;  }}&#10;&lt;/b-list&gt;" description="b-list 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bMenu" value="&lt;b-menu mode=&quot;horizontal&quot; :default-active=&quot;activeIndex&quot; @select=&quot;handleSelect&quot;&gt;&#10;  &lt;b-menu-item index=&quot;1&quot;&gt;$X$&lt;/b-menu-item&gt;&#10;  &lt;b-sub-menu index=&quot;2&quot;&gt;&#10;    &lt;b-menu-item index=&quot;2-1&quot;&gt;选项一&lt;/b-menu-item&gt;&#10;    &lt;b-menu-item index=&quot;2-2&quot;&gt;选项二&lt;/b-menu-item&gt;&#10;    &lt;template #title&gt;&#10;      子菜单&#10;    &lt;/template&gt;&#10;  &lt;/b-sub-menu&gt;&#10;&lt;/b-menu&gt;" description="b-menu 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bMenuTsx" value="&lt;b-menu mode=&quot;horizontal&quot; default-active={activeIndex} onSelect={handleSelect}&gt;&#10;  &lt;b-menu-item index=&quot;1&quot;&gt;$X$&lt;/b-menu-item&gt;&#10;  &lt;b-sub-menu index=&quot;2&quot;&gt;&#10;    {{&#10;      default: () =&gt; (&#10;        &lt;&gt;&#10;          &lt;b-menu-item index=&quot;2-1&quot;&gt;选项一&lt;/b-menu-item&gt;&#10;          &lt;b-menu-item index=&quot;2-2&quot;&gt;选项二&lt;/b-menu-item&gt;&#10;        &lt;/&gt;&#10;      ),&#10;      title: () =&gt; '子菜单',&#10;    }}&#10;  &lt;/b-sub-menu&gt;&#10;&lt;/b-menu&gt;" description="b-menu 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bNavigation" value="&lt;b-navigation :routers=&quot;routers&quot;$END$ /&gt;" description="b-navigation 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bNavigationTsx" value="&lt;b-navigation routers={routers}$END$ /&gt;" description="b-navigation 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bPagination" value="&lt;b-pagination&#10;  :current-page=&quot;query.page&quot;&#10;  :page-size=&quot;query.pageSize&quot;&#10;  :total=&quot;total&quot;&#10;  :page-sizes=&quot;[10, 20, 50, 100]&quot;&#10;  layout=&quot;total, sizes, prev, pager, next, jumper&quot;&#10;  @size-change=&quot;handleSizeChange&quot;&#10;  @current-change=&quot;handleCurrentChange&quot;&#10;/&gt;" description="b-pagination 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bPaginationTsx" value="&lt;b-pagination&#10;  current-page={query.page}&#10;  page-size={query.pageSize}&#10;  total={total}&#10;  page-sizes={[10, 20, 50, 100]}&#10;  layout=&quot;total, sizes, prev, pager, next, jumper&quot;&#10;  onSizeChange={handleSizeChange}&#10;  onCurrentChange={handleCurrentChange}&#10;/&gt;" description="b-pagination 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bPanel" value="&lt;b-panel title=&quot;$X$&quot; border&gt;&#10;  &lt;p&gt;面板内容&lt;/p&gt;&#10;  &lt;template #tool&gt;&#10;    &lt;b-button type=&quot;primary&quot; link&gt;更多&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-panel&gt;" description="b-panel 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bPanelTsx" value="&lt;b-panel title=&quot;$X$&quot; border&gt;&#10;  {{&#10;    default: () =&gt; &lt;p&gt;面板内容&lt;/p&gt;,&#10;    tool: () =&gt; &lt;b-button type=&quot;primary&quot; link&gt;更多&lt;/b-button&gt;,&#10;  }}&#10;&lt;/b-panel&gt;" description="b-panel 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bPopconfirm" value="&lt;b-popconfirm&#10;  title=&quot;确认删除？&quot;&#10;  confirm-button-text=&quot;确定&quot;&#10;  cancel-button-text=&quot;取消&quot;&#10;  @confirm=&quot;handleConfirm&quot;&#10;  @cancel=&quot;handleCancel&quot;&#10;&gt;&#10;  &lt;template #reference&gt;&#10;    &lt;b-button type=&quot;danger&quot; plain&gt;删除&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-popconfirm&gt;" description="b-popconfirm 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bPopconfirmTsx" value="&lt;b-popconfirm&#10;  title=&quot;确认删除？&quot;&#10;  confirm-button-text=&quot;确定&quot;&#10;  cancel-button-text=&quot;取消&quot;&#10;  onConfirm={handleConfirm}&#10;  onCancel={handleCancel}&#10;&gt;&#10;  {{&#10;    reference: () =&gt; &lt;b-button type=&quot;danger&quot; plain&gt;删除&lt;/b-button&gt;,&#10;  }}&#10;&lt;/b-popconfirm&gt;" description="b-popconfirm 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bPopover" value="&lt;b-popover placement=&quot;top-start&quot; title=&quot;$X$&quot; :width=&quot;240&quot; trigger=&quot;hover&quot;&gt;&#10;  内容&#10;  &lt;template #reference&gt;&#10;    &lt;b-button&gt;悬浮查看&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-popover&gt;" description="b-popover 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bPopoverTsx" value="&lt;b-popover placement=&quot;top-start&quot; title=&quot;$X$&quot; width={240} trigger=&quot;hover&quot;&gt;&#10;  {{&#10;    default: () =&gt; '内容',&#10;    reference: () =&gt; &lt;b-button&gt;悬浮查看&lt;/b-button&gt;,&#10;  }}&#10;&lt;/b-popover&gt;" description="b-popover 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bProgress" value="&lt;b-progress :percentage=&quot;percent&quot; :stroke-width=&quot;8&quot;$END$ /&gt;" description="b-progress 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bProgressTsx" value="&lt;b-progress percentage={percent} stroke-width={8}$END$ /&gt;" description="b-progress 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bRadio" value="&lt;b-radio v-model=&quot;form.$X$&quot; value=&quot;1&quot;&gt;选项一&lt;/b-radio&gt;" description="b-radio 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bRadioTsx" value="&lt;b-radio v-model={form.$X$} value=&quot;1&quot;&gt;选项一&lt;/b-radio&gt;" description="b-radio 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bScrollbar" value="&lt;b-scrollbar max-height=&quot;240px&quot;&gt;$X$&lt;/b-scrollbar&gt;" description="b-scrollbar 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bScrollbarTsx" value="&lt;b-scrollbar max-height=&quot;240px&quot;&gt;$X$&lt;/b-scrollbar&gt;" description="b-scrollbar 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSearchSelect" value="&lt;b-search-select&#10;  v-model=&quot;value&quot;&#10;  @load=&quot;({ skip, take, keyword }, resolve) =&gt;&#10;    searchApi({ keyword, skip, take }).then((result) =&gt; resolve(result.result))&quot;&#10;/&gt;" description="b-search-select 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSearchSelectTsx" value="&lt;b-search-select&#10;  v-model={value}&#10;  onLoad={({ skip, take, keyword }, resolve) =&gt;&#10;    searchApi({ keyword, skip, take }).then((result) =&gt; resolve(result.result))}&#10;/&gt;" description="b-search-select 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSearchTreePanel" value="&lt;b-search-tree-panel&#10;  v-model=&quot;value&quot;&#10;  :data=&quot;roots&quot;&#10;  :page-size=&quot;20&quot;&#10;  searchable&#10;  clearable&#10;  auto-expand=&quot;none&quot;&#10;  :props=&quot;{ label: 'name', value: 'id' }&quot;&#10;  @load=&quot;onLoad&quot;&#10;  @load-search=&quot;onSearch&quot;&#10;/&gt;" description="b-search-tree-panel 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSearchTreePanelTsx" value="&lt;b-search-tree-panel&#10;  v-model={value}&#10;  data={roots}&#10;  page-size={20}&#10;  searchable&#10;  clearable&#10;  auto-expand=&quot;none&quot;&#10;  props={{ label: 'name', value: 'id' }}&#10;  onLoad={onLoad}&#10;  onLoadSearch={onSearch}&#10;/&gt;" description="b-search-tree-panel 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSearchTreeSelect" value="&lt;b-search-tree-select&#10;  v-model=&quot;value&quot;&#10;  :data=&quot;roots&quot;&#10;  :page-size=&quot;20&quot;&#10;  searchable&#10;  :props=&quot;{ label: 'name', value: 'id' }&quot;&#10;  style=&quot;width: 320px&quot;&#10;  @load=&quot;onLoad&quot;&#10;  @load-search=&quot;onSearch&quot;&#10;/&gt;" description="b-search-tree-select 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSearchTreeSelectTsx" value="&lt;b-search-tree-select&#10;  v-model={value}&#10;  data={roots}&#10;  page-size={20}&#10;  searchable&#10;  props={{ label: 'name', value: 'id' }}&#10;  style=&quot;width: 320px&quot;&#10;  onLoad={onLoad}&#10;  onLoadSearch={onSearch}&#10;/&gt;" description="b-search-tree-select 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSelectV2" value="&lt;b-select-v2&#10;  v-model=&quot;form.$X$&quot;&#10;  :options=&quot;options&quot;&#10;  placeholder=&quot;请选择&quot;&#10;  filterable&#10;  clearable&#10;/&gt;" description="b-select-v2 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSelectV2Tsx" value="&lt;b-select-v2&#10;  v-model={form.$X$}&#10;  options={options}&#10;  placeholder=&quot;请选择&quot;&#10;  filterable&#10;  clearable&#10;/&gt;" description="b-select-v2 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSelect" value="&lt;b-select v-model=&quot;form.$X$&quot; placeholder=&quot;请选择&quot; clearable&gt;&#10;  &lt;b-option&#10;    v-for=&quot;item in options&quot;&#10;    :key=&quot;item.value&quot;&#10;    :label=&quot;item.label&quot;&#10;    :value=&quot;item.value&quot;&#10;  /&gt;&#10;&lt;/b-select&gt;" description="b-select 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSelectTsx" value="&lt;b-select v-model={form.$X$} placeholder=&quot;请选择&quot; clearable&gt;&#10;  {options.map((item) =&gt; (&#10;    &lt;b-option key={item.value} label={item.label} value={item.value} /&gt;&#10;  ))}&#10;&lt;/b-select&gt;" description="b-select 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSkeleton" value="&lt;b-skeleton :rows=&quot;3&quot; animated&gt;&#10;  &lt;template #template&gt;&#10;    &lt;b-skeleton-item variant=&quot;image&quot; style=&quot;width: 100%; height: 120px&quot; /&gt;&#10;    &lt;b-skeleton-item variant=&quot;text&quot; style=&quot;width: 60%; margin-top: 12px&quot; /&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-skeleton&gt;" description="b-skeleton 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSkeletonTsx" value="&lt;b-skeleton rows={3} animated&gt;&#10;  {{&#10;    template: () =&gt; (&#10;      &lt;&gt;&#10;        &lt;b-skeleton-item variant=&quot;image&quot; style=&quot;width: 100%; height: 120px&quot; /&gt;&#10;        &lt;b-skeleton-item variant=&quot;text&quot; style=&quot;width: 60%; margin-top: 12px&quot; /&gt;&#10;      &lt;/&gt;&#10;    ),&#10;  }}&#10;&lt;/b-skeleton&gt;" description="b-skeleton 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSlider" value="&lt;b-slider v-model=&quot;form.$X$&quot; :min=&quot;0&quot; :max=&quot;100&quot; show-input /&gt;" description="b-slider 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSliderTsx" value="&lt;b-slider v-model={form.$X$} min={0} max={100} show-input /&gt;" description="b-slider 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSpace" value="&lt;b-space wrap :size=&quot;12&quot;&gt;&#10;  &lt;b-button type=&quot;primary&quot;&gt;新增&lt;/b-button&gt;&#10;  &lt;b-button&gt;导出&lt;/b-button&gt;&#10;&lt;/b-space&gt;" description="b-space 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSpaceTsx" value="&lt;b-space wrap size={12}&gt;&#10;  &lt;b-button type=&quot;primary&quot;&gt;新增&lt;/b-button&gt;&#10;  &lt;b-button&gt;导出&lt;/b-button&gt;&#10;&lt;/b-space&gt;" description="b-space 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSteps" value="&lt;b-steps :active=&quot;activeStep&quot; finish-status=&quot;success&quot;&gt;&#10;  &lt;b-step title=&quot;步骤一&quot; description=&quot;基本信息&quot; /&gt;&#10;  &lt;b-step title=&quot;$X$&quot; /&gt;&#10;&lt;/b-steps&gt;" description="b-steps 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bStepsTsx" value="&lt;b-steps active={activeStep} finish-status=&quot;success&quot;&gt;&#10;  &lt;b-step title=&quot;步骤一&quot; description=&quot;基本信息&quot; /&gt;&#10;  &lt;b-step title=&quot;$X$&quot; /&gt;&#10;&lt;/b-steps&gt;" description="b-steps 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSwitch" value="&lt;b-switch v-model=&quot;form.$X$&quot; active-text=&quot;开启&quot; inactive-text=&quot;关闭&quot; /&gt;" description="b-switch 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSwitchTsx" value="&lt;b-switch v-model={form.$X$} active-text=&quot;开启&quot; inactive-text=&quot;关闭&quot; /&gt;" description="b-switch 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTabs" value="&lt;b-tabs v-model=&quot;activeTab&quot; type=&quot;border-card&quot;&gt;&#10;  &lt;b-tab-pane label=&quot;$X$&quot; name=&quot;first&quot;&gt;内容一&lt;/b-tab-pane&gt;&#10;  &lt;b-tab-pane label=&quot;配置管理&quot; name=&quot;second&quot;&gt;内容二&lt;/b-tab-pane&gt;&#10;&lt;/b-tabs&gt;" description="b-tabs 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTabsTsx" value="&lt;b-tabs v-model={activeTab} type=&quot;border-card&quot;&gt;&#10;  &lt;b-tab-pane label=&quot;$X$&quot; name=&quot;first&quot;&gt;内容一&lt;/b-tab-pane&gt;&#10;  &lt;b-tab-pane label=&quot;配置管理&quot; name=&quot;second&quot;&gt;内容二&lt;/b-tab-pane&gt;&#10;&lt;/b-tabs&gt;" description="b-tabs 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTag" value="&lt;b-tag type=&quot;success&quot; effect=&quot;light&quot;&gt;$X$&lt;/b-tag&gt;" description="b-tag 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTagTsx" value="&lt;b-tag type=&quot;success&quot; effect=&quot;light&quot;&gt;$X$&lt;/b-tag&gt;" description="b-tag 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bText" value="&lt;b-text tag=&quot;p&quot;&gt;$X$&lt;/b-text&gt;" description="b-text 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTextTsx" value="&lt;b-text tag=&quot;p&quot;&gt;$X$&lt;/b-text&gt;" description="b-text 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTimePicker" value="&lt;b-time-picker v-model=&quot;form.$X$&quot; placeholder=&quot;选择时间&quot;$END$ /&gt;" description="b-time-picker 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTimePickerTsx" value="&lt;b-time-picker v-model={form.$X$} placeholder=&quot;选择时间&quot;$END$ /&gt;" description="b-time-picker 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTimeSelect" value="&lt;b-time-select&#10;  v-model=&quot;form.$X$&quot;&#10;  start=&quot;08:00&quot;&#10;  step=&quot;00:30&quot;&#10;  end=&quot;18:00&quot;&#10;  placeholder=&quot;选择时间&quot;&#10;/&gt;" description="b-time-select 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTimeSelectTsx" value="&lt;b-time-select&#10;  v-model={form.$X$}&#10;  start=&quot;08:00&quot;&#10;  step=&quot;00:30&quot;&#10;  end=&quot;18:00&quot;&#10;  placeholder=&quot;选择时间&quot;&#10;/&gt;" description="b-time-select 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTimeline" value="&lt;b-timeline&gt;&#10;  &lt;b-timeline-item timestamp=&quot;2026-01-01&quot; placement=&quot;top&quot;&gt;$X$&lt;/b-timeline-item&gt;&#10;  &lt;b-timeline-item timestamp=&quot;2026-01-02&quot; type=&quot;success&quot; placement=&quot;top&quot;&gt;&#10;    审核通过&#10;  &lt;/b-timeline-item&gt;&#10;&lt;/b-timeline&gt;" description="b-timeline 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTimelineTsx" value="&lt;b-timeline&gt;&#10;  &lt;b-timeline-item timestamp=&quot;2026-01-01&quot; placement=&quot;top&quot;&gt;$X$&lt;/b-timeline-item&gt;&#10;  &lt;b-timeline-item timestamp=&quot;2026-01-02&quot; type=&quot;success&quot; placement=&quot;top&quot;&gt;&#10;    审核通过&#10;  &lt;/b-timeline-item&gt;&#10;&lt;/b-timeline&gt;" description="b-timeline 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bToolBar" value="&lt;b-tool-bar :filter-gutter=&quot;8&quot; divider&gt;&#10;  &lt;template #filter&gt;&#10;    &lt;b-col :span=&quot;8&quot;&gt;&#10;      &lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80px&quot;&gt;&#10;        &lt;template #default=&quot;{ id }&quot;&gt;&#10;          &lt;b-input&#10;            :id=&quot;id&quot;&#10;            v-model=&quot;form.keyword&quot;&#10;            placeholder=&quot;请输入&quot;&#10;            clearable&#10;          /&gt;&#10;        &lt;/template&gt;&#10;      &lt;/b-filter-item&gt;&#10;    &lt;/b-col&gt;&#10;  &lt;/template&gt;&#10;  &lt;template #tool&gt;&#10;    &lt;b-button type=&quot;primary&quot; @click=&quot;onSearch&quot;&gt;查询&lt;/b-button&gt;&#10;    &lt;b-button @click=&quot;onReset&quot;&gt;重置&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-tool-bar&gt;" description="b-tool-bar 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bToolBarTsx" value="&lt;b-tool-bar filter-gutter={8} divider&gt;&#10;  {{&#10;    filter: () =&gt; (&#10;      &lt;b-col span={8}&gt;&#10;        &lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80px&quot;&gt;&#10;          {{&#10;            default: ({ id }) =&gt; (&#10;              &lt;b-input&#10;                id={id}&#10;                v-model={form.keyword}&#10;                placeholder=&quot;请输入&quot;&#10;                clearable&#10;              /&gt;&#10;            ),&#10;          }}&#10;        &lt;/b-filter-item&gt;&#10;      &lt;/b-col&gt;&#10;    ),&#10;    tool: () =&gt; (&#10;      &lt;&gt;&#10;        &lt;b-button type=&quot;primary&quot; onClick={onSearch}&gt;查询&lt;/b-button&gt;&#10;        &lt;b-button onClick={onReset}&gt;重置&lt;/b-button&gt;&#10;      &lt;/&gt;&#10;    ),&#10;  }}&#10;&lt;/b-tool-bar&gt;" description="b-tool-bar 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTooltip" value="&lt;b-tooltip placement=&quot;top&quot; content=&quot;$X$&quot;&gt;&#10;  &lt;b-button&gt;悬浮提示&lt;/b-button&gt;&#10;&lt;/b-tooltip&gt;" description="b-tooltip 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTooltipTsx" value="&lt;b-tooltip placement=&quot;top&quot; content=&quot;$X$&quot;&gt;&#10;  &lt;b-button&gt;悬浮提示&lt;/b-button&gt;&#10;&lt;/b-tooltip&gt;" description="b-tooltip 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTransfer" value="&lt;b-transfer&#10;  v-model=&quot;form.$X$&quot;&#10;  :data=&quot;transferData&quot;&#10;  :titles=&quot;['待选', '已选']&quot;&#10;  filterable&#10;/&gt;" description="b-transfer 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTransferTsx" value="&lt;b-transfer&#10;  v-model={form.$X$}&#10;  data={transferData}&#10;  titles={['待选', '已选']}&#10;  filterable&#10;/&gt;" description="b-transfer 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTreeSelect" value="&lt;b-tree-select&#10;  v-model=&quot;form.$X$&quot;&#10;  :data=&quot;treeData&quot;&#10;  :props=&quot;{ label: 'name' }&quot;&#10;  clearable&#10;/&gt;" description="b-tree-select 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTreeSelectTsx" value="&lt;b-tree-select&#10;  v-model={form.$X$}&#10;  data={treeData}&#10;  props={{ label: 'name' }}&#10;  clearable&#10;/&gt;" description="b-tree-select 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTreeV2" value="&lt;b-tree-v2&#10;  :data=&quot;treeData&quot;&#10;  :props=&quot;{ label: 'name', children: 'children' }&quot;&#10;  :height=&quot;240&quot;&#10;/&gt;" description="b-tree-v2 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTreeV2Tsx" value="&lt;b-tree-v2&#10;  data={treeData}&#10;  props={{ label: 'name', children: 'children' }}&#10;  height={240}&#10;/&gt;" description="b-tree-v2 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTree" value="&lt;b-tree&#10;  :data=&quot;treeData&quot;&#10;  :props=&quot;{ label: 'name', children: 'children' }&quot;&#10;  node-key=&quot;id&quot;&#10;  default-expand-all&#10;  show-checkbox&#10;  @node-click=&quot;handleNodeClick&quot;&#10;/&gt;" description="b-tree 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTreeTsx" value="&lt;b-tree&#10;  data={treeData}&#10;  props={{ label: 'name', children: 'children' }}&#10;  node-key=&quot;id&quot;&#10;  default-expand-all&#10;  show-checkbox&#10;  onNodeClick={handleNodeClick}&#10;/&gt;" description="b-tree 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bUpload" value="&lt;b-upload&#10;  action=&quot;/api/upload&quot;&#10;  :headers=&quot;uploadHeaders&quot;&#10;  :on-success=&quot;handleUploadSuccess&quot;&#10;  :on-error=&quot;handleUploadError&quot;&#10;  drag&#10;&gt;&#10;  &lt;b-button type=&quot;primary&quot;&gt;点击上传&lt;/b-button&gt;&#10;  &lt;template #tip&gt;&#10;    &lt;div class=&quot;upload-tip&quot;&gt;支持 jpg / png，单个文件不超过 10MB&lt;/div&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-upload&gt;" description="b-upload 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bUploadTsx" value="&lt;b-upload&#10;  action=&quot;/api/upload&quot;&#10;  headers={uploadHeaders}&#10;  on-success={handleUploadSuccess}&#10;  on-error={handleUploadError}&#10;  drag&#10;&gt;&#10;  {{&#10;    default: () =&gt; &lt;b-button type=&quot;primary&quot;&gt;点击上传&lt;/b-button&gt;,&#10;    tip: () =&gt; (&#10;      &lt;div class=&quot;upload-tip&quot;&gt;支持 jpg / png，单个文件不超过 10MB&lt;/div&gt;&#10;    ),&#10;  }}&#10;&lt;/b-upload&gt;" description="b-upload 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bWatermark" value="&lt;b-watermark content=&quot;Beaver UI&quot; :rotate=&quot;-22&quot; :gap=&quot;[100, 100]&quot;$END$ /&gt;" description="b-watermark 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bWatermarkTsx" value="&lt;b-watermark content=&quot;Beaver UI&quot; rotate={-22} gap={[100, 100]}$END$ /&gt;" description="b-watermark 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bAnchorLink" value="&lt;b-anchor-link href=&quot;#basic&quot; title=&quot;$X$&quot; /&gt;" description="b-anchor-link 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bAnchorLinkTsx" value="&lt;b-anchor-link href=&quot;#basic&quot; title=&quot;$X$&quot; /&gt;" description="b-anchor-link 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bAvatarGroup" value="&lt;b-avatar-group collapse-avatars :max-collapse-avatars=&quot;3&quot;&gt;&#10;  &lt;b-avatar&#10;    v-for=&quot;item in users&quot;&#10;    :key=&quot;item.id&quot;&#10;    :src=&quot;item.avatar&quot;&#10;    :size=&quot;40&quot;&#10;  /&gt;&#10;&lt;/b-avatar-group&gt;" description="b-avatar-group 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bAvatarGroupTsx" value="&lt;b-avatar-group collapse-avatars max-collapse-avatars={3}&gt;&#10;  {users.map((item) =&gt; (&#10;    &lt;b-avatar key={item.id} src={item.avatar} size={40} /&gt;&#10;  ))}&#10;&lt;/b-avatar-group&gt;" description="b-avatar-group 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bBreadcrumbItem" value="&lt;b-breadcrumb-item to=&quot;/list&quot;&gt;$X$&lt;/b-breadcrumb-item&gt;" description="b-breadcrumb-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bBreadcrumbItemTsx" value="&lt;b-breadcrumb-item to=&quot;/list&quot;&gt;$X$&lt;/b-breadcrumb-item&gt;" description="b-breadcrumb-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bButtonGroup" value="&lt;b-button-group&gt;&#10;  &lt;b-button&gt;上一步&lt;/b-button&gt;&#10;  &lt;b-button type=&quot;primary&quot;&gt;$X$&lt;/b-button&gt;&#10;  &lt;b-button&gt;下一步&lt;/b-button&gt;&#10;&lt;/b-button-group&gt;" description="b-button-group 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bButtonGroupTsx" value="&lt;b-button-group&gt;&#10;  &lt;b-button&gt;上一步&lt;/b-button&gt;&#10;  &lt;b-button type=&quot;primary&quot;&gt;$X$&lt;/b-button&gt;&#10;  &lt;b-button&gt;下一步&lt;/b-button&gt;&#10;&lt;/b-button-group&gt;" description="b-button-group 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bCarouselItem" value="&lt;b-carousel-item&gt;$X$&lt;/b-carousel-item&gt;" description="b-carousel-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bCarouselItemTsx" value="&lt;b-carousel-item&gt;$X$&lt;/b-carousel-item&gt;" description="b-carousel-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bCascaderPanel" value="&lt;b-cascader-panel&#10;  v-model=&quot;form.$X$&quot;&#10;  :options=&quot;options&quot;&#10;  :props=&quot;{ expandTrigger: 'hover' }&quot;&#10;/&gt;" description="b-cascader-panel 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bCascaderPanelTsx" value="&lt;b-cascader-panel&#10;  v-model={form.$X$}&#10;  options={options}&#10;  props={{ expandTrigger: 'hover' }}&#10;/&gt;" description="b-cascader-panel 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bCheckboxGroup" value="&lt;b-checkbox-group v-model=&quot;form.$X$&quot;&gt;&#10;  &lt;b-checkbox value=&quot;1&quot;&gt;选项一&lt;/b-checkbox&gt;&#10;  &lt;b-checkbox value=&quot;2&quot;&gt;选项二&lt;/b-checkbox&gt;&#10;&lt;/b-checkbox-group&gt;" description="b-checkbox-group 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bCheckboxGroupTsx" value="&lt;b-checkbox-group v-model={form.$X$}&gt;&#10;  &lt;b-checkbox value=&quot;1&quot;&gt;选项一&lt;/b-checkbox&gt;&#10;  &lt;b-checkbox value=&quot;2&quot;&gt;选项二&lt;/b-checkbox&gt;&#10;&lt;/b-checkbox-group&gt;" description="b-checkbox-group 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bCheckboxButton" value="&lt;b-checkbox-button value=&quot;1&quot;&gt;$X$&lt;/b-checkbox-button&gt;" description="b-checkbox-button 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bCheckboxButtonTsx" value="&lt;b-checkbox-button value=&quot;1&quot;&gt;$X$&lt;/b-checkbox-button&gt;" description="b-checkbox-button 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bCollapseItem" value="&lt;b-collapse-item title=&quot;$X$&quot; name=&quot;1&quot;&gt;内容&lt;/b-collapse-item&gt;" description="b-collapse-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bCollapseItemTsx" value="&lt;b-collapse-item title=&quot;$X$&quot; name=&quot;1&quot;&gt;内容&lt;/b-collapse-item&gt;" description="b-collapse-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bDropdownMenu" value="&lt;b-dropdown-menu&gt;&#10;  &lt;b-dropdown-item command=&quot;edit&quot;&gt;$X$&lt;/b-dropdown-item&gt;&#10;&lt;/b-dropdown-menu&gt;" description="b-dropdown-menu 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bDropdownMenuTsx" value="&lt;b-dropdown-menu&gt;&#10;  &lt;b-dropdown-item command=&quot;edit&quot;&gt;$X$&lt;/b-dropdown-item&gt;&#10;&lt;/b-dropdown-menu&gt;" description="b-dropdown-menu 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bDropdownItem" value="&lt;b-dropdown-item command=&quot;edit&quot;&gt;$X$&lt;/b-dropdown-item&gt;" description="b-dropdown-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bDropdownItemTsx" value="&lt;b-dropdown-item command=&quot;edit&quot;&gt;$X$&lt;/b-dropdown-item&gt;" description="b-dropdown-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bFormItem" value="&lt;b-form-item label=&quot;$X$&quot; prop=&quot;name&quot;&gt;&#10;  &lt;b-input v-model=&quot;form.name&quot; placeholder=&quot;请输入&quot; clearable /&gt;&#10;&lt;/b-form-item&gt;" description="b-form-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bFormItemTsx" value="&lt;b-form-item label=&quot;$X$&quot; prop=&quot;name&quot;&gt;&#10;  &lt;b-input v-model={form.name} placeholder=&quot;请输入&quot; clearable /&gt;&#10;&lt;/b-form-item&gt;" description="b-form-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bGridColumn" value="&lt;b-grid-column type=&quot;text&quot; field=&quot;name&quot; title=&quot;$X$&quot; width=&quot;160&quot;$END$ /&gt;" description="b-grid-column 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bGridColumnTsx" value="&lt;b-grid-column type=&quot;text&quot; field=&quot;name&quot; title=&quot;$X$&quot; width=&quot;160&quot;$END$ /&gt;" description="b-grid-column 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bImageViewer" value="&lt;b-image-viewer&#10;  :url-list=&quot;urls&quot;&#10;  teleported&#10;  hide-on-click-modal&#10;  @close=&quot;onClose&quot;&#10;/&gt;" description="b-image-viewer 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bImageViewerTsx" value="&lt;b-image-viewer&#10;  url-list={urls}&#10;  teleported&#10;  hide-on-click-modal&#10;  onClose={onClose}&#10;/&gt;" description="b-image-viewer 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bRow" value="&lt;b-row :gutter=&quot;12&quot;&gt;&#10;  &lt;b-col :span=&quot;12&quot;&gt;&#10;    &lt;div class=&quot;pane&quot;&gt;$X$&lt;/div&gt;&#10;  &lt;/b-col&gt;&#10;  &lt;b-col :span=&quot;12&quot;&gt;&#10;    &lt;div class=&quot;pane&quot;&gt;右栏&lt;/div&gt;&#10;  &lt;/b-col&gt;&#10;&lt;/b-row&gt;" description="b-row 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bRowTsx" value="&lt;b-row gutter={12}&gt;&#10;  &lt;b-col span={12}&gt;&#10;    &lt;div class=&quot;pane&quot;&gt;$X$&lt;/div&gt;&#10;  &lt;/b-col&gt;&#10;  &lt;b-col span={12}&gt;&#10;    &lt;div class=&quot;pane&quot;&gt;右栏&lt;/div&gt;&#10;  &lt;/b-col&gt;&#10;&lt;/b-row&gt;" description="b-row 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bCol" value="&lt;b-col :span=&quot;12&quot;&gt;$X$&lt;/b-col&gt;" description="b-col 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bColTsx" value="&lt;b-col span={12}&gt;$X$&lt;/b-col&gt;" description="b-col 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSubMenu" value="&lt;b-sub-menu index=&quot;1&quot;&gt;&#10;  &lt;b-menu-item index=&quot;1-1&quot;&gt;选项一&lt;/b-menu-item&gt;&#10;  &lt;template #title&gt;&#10;    $X$&#10;  &lt;/template&gt;&#10;&lt;/b-sub-menu&gt;" description="b-sub-menu 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSubMenuTsx" value="&lt;b-sub-menu index=&quot;1&quot;&gt;&#10;  {{&#10;    default: () =&gt; &lt;b-menu-item index=&quot;1-1&quot;&gt;选项一&lt;/b-menu-item&gt;,&#10;    title: () =&gt; '$X$',&#10;  }}&#10;&lt;/b-sub-menu&gt;" description="b-sub-menu 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bMenuItem" value="&lt;b-menu-item index=&quot;1&quot;&gt;$X$&lt;/b-menu-item&gt;" description="b-menu-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bMenuItemTsx" value="&lt;b-menu-item index=&quot;1&quot;&gt;$X$&lt;/b-menu-item&gt;" description="b-menu-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bMenuItemGroup" value="&lt;b-menu-item-group title=&quot;$X$&quot;&gt;&#10;  &lt;b-menu-item index=&quot;1&quot;&gt;选项一&lt;/b-menu-item&gt;&#10;&lt;/b-menu-item-group&gt;" description="b-menu-item-group 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bMenuItemGroupTsx" value="&lt;b-menu-item-group title=&quot;$X$&quot;&gt;&#10;  &lt;b-menu-item index=&quot;1&quot;&gt;选项一&lt;/b-menu-item&gt;&#10;&lt;/b-menu-item-group&gt;" description="b-menu-item-group 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bRadioGroup" value="&lt;b-radio-group v-model=&quot;form.$X$&quot;&gt;&#10;  &lt;b-radio value=&quot;1&quot;&gt;选项一&lt;/b-radio&gt;&#10;  &lt;b-radio value=&quot;2&quot;&gt;选项二&lt;/b-radio&gt;&#10;&lt;/b-radio-group&gt;" description="b-radio-group 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bRadioGroupTsx" value="&lt;b-radio-group v-model={form.$X$}&gt;&#10;  &lt;b-radio value=&quot;1&quot;&gt;选项一&lt;/b-radio&gt;&#10;  &lt;b-radio value=&quot;2&quot;&gt;选项二&lt;/b-radio&gt;&#10;&lt;/b-radio-group&gt;" description="b-radio-group 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bRadioButton" value="&lt;b-radio-button value=&quot;1&quot;&gt;$X$&lt;/b-radio-button&gt;" description="b-radio-button 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bRadioButtonTsx" value="&lt;b-radio-button value=&quot;1&quot;&gt;$X$&lt;/b-radio-button&gt;" description="b-radio-button 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bOptionGroup" value="&lt;b-option-group label=&quot;$X$&quot;&gt;&#10;  &lt;b-option value=&quot;1&quot; label=&quot;选项一&quot; /&gt;&#10;  &lt;b-option value=&quot;2&quot; label=&quot;选项二&quot; /&gt;&#10;&lt;/b-option-group&gt;" description="b-option-group 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bOptionGroupTsx" value="&lt;b-option-group label=&quot;$X$&quot;&gt;&#10;  &lt;b-option value=&quot;1&quot; label=&quot;选项一&quot; /&gt;&#10;  &lt;b-option value=&quot;2&quot; label=&quot;选项二&quot; /&gt;&#10;&lt;/b-option-group&gt;" description="b-option-group 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bOption" value="&lt;b-option value=&quot;1&quot; label=&quot;$X$&quot; /&gt;" description="b-option 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bOptionTsx" value="&lt;b-option value=&quot;1&quot; label=&quot;$X$&quot; /&gt;" description="b-option 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bSkeletonItem" value="&lt;b-skeleton-item variant=&quot;text&quot; style=&quot;width: 60%&quot;$END$ /&gt;" description="b-skeleton-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bSkeletonItemTsx" value="&lt;b-skeleton-item variant=&quot;text&quot; style=&quot;width: 60%&quot;$END$ /&gt;" description="b-skeleton-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bStep" value="&lt;b-step title=&quot;$X$&quot; description=&quot;描述信息&quot;$END$ /&gt;" description="b-step 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bStepTsx" value="&lt;b-step title=&quot;$X$&quot; description=&quot;描述信息&quot;$END$ /&gt;" description="b-step 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTabPane" value="&lt;b-tab-pane label=&quot;$X$&quot; name=&quot;first&quot;&gt;内容&lt;/b-tab-pane&gt;" description="b-tab-pane 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTabPaneTsx" value="&lt;b-tab-pane label=&quot;$X$&quot; name=&quot;first&quot;&gt;内容&lt;/b-tab-pane&gt;" description="b-tab-pane 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bCheckTag" value="&lt;b-check-tag :checked=&quot;checked&quot; @change=&quot;handleChange&quot;&gt;$X$&lt;/b-check-tag&gt;" description="b-check-tag 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bCheckTagTsx" value="&lt;b-check-tag checked={checked} onChange={handleChange}&gt;$X$&lt;/b-check-tag&gt;" description="b-check-tag 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTimelineItem" value="&lt;b-timeline-item timestamp=&quot;2026-01-01&quot; placement=&quot;top&quot;&gt;$X$&lt;/b-timeline-item&gt;" description="b-timeline-item 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTimelineItemTsx" value="&lt;b-timeline-item timestamp=&quot;2026-01-01&quot; placement=&quot;top&quot;&gt;$X$&lt;/b-timeline-item&gt;" description="b-timeline-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTableOnly" value="&lt;b-table-only&#10;  :table-data=&quot;rows&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  :table-loading=&quot;loading&quot;&#10;  height=&quot;320&quot;&#10;/&gt;" description="b-table-only 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTableOnlyTsx" value="&lt;b-table-only&#10;  table-data={rows}&#10;  column-configs={columns}&#10;  table-loading={loading}&#10;  height=&quot;320&quot;&#10;/&gt;" description="b-table-only 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTableAsync" value="&lt;b-table-async&#10;  ref=&quot;tableRef&quot;&#10;  :table-data=&quot;tableData&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  :table-loading=&quot;loading&quot;&#10;  :input=&quot;{ take: 20, draw: 1 }&quot;&#10;  @query-change=&quot;handleQueryChange&quot;&#10;/&gt;" description="b-table-async 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTableAsyncTsx" value="&lt;b-table-async&#10;  ref={tableRef}&#10;  table-data={tableData}&#10;  column-configs={columns}&#10;  table-loading={loading}&#10;  input={{ take: 20, draw: 1 }}&#10;  onQueryChange={handleQueryChange}&#10;/&gt;" description="b-table-async 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTableReport" value="&lt;b-table-report&#10;  :table-data=&quot;rows&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  :pagination=&quot;{ currentSize: 20, pageSizes: [20, 50, 100] }&quot;&#10;  :table-loading=&quot;loading&quot;&#10;  height=&quot;320&quot;&#10;  @page-change=&quot;handlePageChange&quot;&#10;/&gt;" description="b-table-report 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTableReportTsx" value="&lt;b-table-report&#10;  table-data={rows}&#10;  column-configs={columns}&#10;  pagination={{ currentSize: 20, pageSizes: [20, 50, 100] }}&#10;  table-loading={loading}&#10;  height=&quot;320&quot;&#10;  onPageChange={handlePageChange}&#10;/&gt;" description="b-table-report 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTreeTable" value="&lt;b-tree-table&#10;  :table-data=&quot;treeData&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  row-key=&quot;id&quot;&#10;  :tree-config=&quot;{ children: 'children' }&quot;&#10;  height=&quot;360&quot;&#10;/&gt;" description="b-tree-table 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTreeTableTsx" value="&lt;b-tree-table&#10;  table-data={treeData}&#10;  column-configs={columns}&#10;  row-key=&quot;id&quot;&#10;  tree-config={{ children: 'children' }}&#10;  height=&quot;360&quot;&#10;/&gt;" description="b-tree-table 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bTableEdit" value="&lt;b-table-edit&#10;  ref=&quot;tableRef&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  :table-data=&quot;rows&quot;&#10;  :keyboard-config=&quot;{ enabled: true }&quot;&#10;  height=&quot;320&quot;&#10;&gt;&#10;  &lt;template #edit_name=&quot;{ row }&quot;&gt;&#10;    &lt;b-input v-model=&quot;row.name&quot; size=&quot;small&quot; /&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-table-edit&gt;" description="b-table-edit 组件骨架" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bTableEditTsx" value="&lt;b-table-edit&#10;  ref={tableRef}&#10;  column-configs={columns}&#10;  table-data={rows}&#10;  keyboard-config={{ enabled: true }}&#10;  height=&quot;320&quot;&#10;&gt;&#10;  {{&#10;    edit_name: ({ row }) =&gt; (&#10;      &lt;b-input v-model={row.name} size=&quot;small&quot; /&gt;&#10;    ),&#10;  }}&#10;&lt;/b-table-edit&gt;" description="b-table-edit 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bListOnly" value="&lt;b-list-only :list-data=&quot;rows&quot; height=&quot;240&quot; fill wrap&gt;&#10;  &lt;template #item=&quot;{ row }&quot;&gt;&#10;    &lt;b-box&gt;{{ row.$X$ }}&lt;/b-box&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-list-only&gt;" description="b-list-only 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bListOnlyTsx" value="&lt;b-list-only list-data={rows} height=&quot;240&quot; fill wrap&gt;&#10;  {{&#10;    item: ({ row }) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-only&gt;" description="b-list-only 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bListAsync" value="&lt;b-list-async&#10;  :list-data=&quot;listData&quot;&#10;  :input=&quot;{ take: 20, draw: 1 }&quot;&#10;  :loading=&quot;loading&quot;&#10;  height=&quot;240&quot;&#10;  @query-change=&quot;handleQueryChange&quot;&#10;&gt;&#10;  &lt;template #item=&quot;{ row }&quot;&gt;&#10;    &lt;b-box&gt;{{ row.$X$ }}&lt;/b-box&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-list-async&gt;" description="b-list-async 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bListAsyncTsx" value="&lt;b-list-async&#10;  list-data={listData}&#10;  input={{ take: 20, draw: 1 }}&#10;  loading={loading}&#10;  height=&quot;240&quot;&#10;  onQueryChange={handleQueryChange}&#10;&gt;&#10;  {{&#10;    item: ({ row }) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-async&gt;" description="b-list-async 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bListReport" value="&lt;b-list-report :list-data=&quot;rows&quot; height=&quot;240&quot;&gt;&#10;  &lt;template #item=&quot;{ row }&quot;&gt;&#10;    &lt;b-box&gt;{{ row.$X$ }}&lt;/b-box&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-list-report&gt;" description="b-list-report 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="HTML" value="true"/>
+      <option name="XML" value="true"/>
+      <option name="VUE_TEMPLATE" value="true"/>
+    </context>
+  </template>
+  <template name="bListReportTsx" value="&lt;b-list-report list-data={rows} height=&quot;240&quot;&gt;&#10;  {{&#10;    item: ({ row }) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-report&gt;" description="b-list-report 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="TSX_HTML" value="true"/>
+      <option name="JSX_HTML" value="true"/>
+      <option name="VUE_SCRIPT" value="true"/>
+    </context>
+  </template>
+  <template name="bMessage" value="BMessage.success('$X$')" description="BMessage 消息调用" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context>
+      <option name="VUE_SCRIPT" value="true"/>
+      <option name="TS_STATEMENT" value="true"/>
+      <option name="TS_TOP_LEVEL_STATEMENT" value="true"/>
+      <option name="JS_STATEMENT" value="true"/>
+      <option name="JS_TOP_LEVEL_STATEMENT" value="true"/>
     </context>
   </template>
 </templateSet>

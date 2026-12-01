@@ -2319,12 +2319,12 @@ public final class ElementTagConstant {
     TAG_SLOTS.put("b-dropdown", new String[]{"default", "dropdown"});
     TAG_SLOTS.put("b-empty", new String[]{"default", "image", "description"});
     TAG_SLOTS.put("b-filter-item", new String[]{"default", "label"});
-    TAG_SLOTS.put("b-flex-box", new String[]{"item-N / 自定义 tag"});
+    TAG_SLOTS.put("b-flex-box", new String[]{"item-N"});
     TAG_SLOTS.put("b-flex-line", new String[]{"default", "right"});
     TAG_SLOTS.put("b-form", new String[]{"default"});
-    TAG_SLOTS.put("b-grid", new String[]{"empty", "toolbar-buttons", "toolbar-tools", "列 slots.default", "列 slots.header / slots.footer"});
+    TAG_SLOTS.put("b-grid", new String[]{"empty", "toolbar-buttons", "toolbar-tools"});
     TAG_SLOTS.put("b-icon", new String[]{"default"});
-    TAG_SLOTS.put("b-image", new String[]{"placeholder", "error", "\\[image viewer slots\\](#image-viewer-slots)"});
+    TAG_SLOTS.put("b-image", new String[]{"placeholder", "error"});
     TAG_SLOTS.put("b-input-number", new String[]{"decrease-icon", "increase-icon", "prefix", "suffix"});
     TAG_SLOTS.put("b-input-tag", new String[]{"tag", "prefix", "suffix"});
     TAG_SLOTS.put("b-input", new String[]{"prefix", "suffix", "prepend", "append", "password-icon"});
@@ -2357,7 +2357,7 @@ public final class ElementTagConstant {
     TAG_SLOTS.put("b-tree-v2", new String[]{"default", "empty"});
     TAG_SLOTS.put("b-tree", new String[]{"default", "empty"});
     TAG_SLOTS.put("b-upload", new String[]{"default", "trigger", "tip", "file"});
-    TAG_SLOTS.put("b-watermark", new String[]{"默认"});
+    TAG_SLOTS.put("b-watermark", new String[]{"default"});
     TAG_SLOTS.put("b-anchor-link", new String[]{"default", "sub-link"});
     TAG_SLOTS.put("b-breadcrumb-item", new String[]{"default"});
     TAG_SLOTS.put("b-button-group", new String[]{"default"});
