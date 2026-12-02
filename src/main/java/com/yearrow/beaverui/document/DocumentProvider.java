@@ -7,7 +7,7 @@ import com.intellij.psi.PsiFile;
 import com.intellij.psi.util.PsiTreeUtil;
 import com.intellij.psi.xml.XmlAttribute;
 import com.intellij.psi.xml.XmlTag;
-import com.yearrow.beaverui.xml.ElementTagConstant;
+import com.yearrow.beaverui.xml.BeaverTagConstant;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -100,7 +100,7 @@ public class DocumentProvider extends AbstractDocumentationProvider {
 
         // #插槽伪属性（#xxx / v-slot / slot）：列出该标签的全部插槽名
         if (attrName.startsWith("#") || attrName.equals("v-slot") || attrName.equals("slot")) {
-            String[] slots = ElementTagConstant.TAG_SLOTS.get(tagName);
+            String[] slots = BeaverTagConstant.TAG_SLOTS.get(tagName);
             if (slots == null || slots.length == 0) return null;
             StringBuilder slotSb = new StringBuilder();
             slotSb.append("<b>").append(StringUtil.escapeXml(tagName)).append("</b> · 可用插槽：");
@@ -115,7 +115,7 @@ public class DocumentProvider extends AbstractDocumentationProvider {
             return slotSb.toString();
         }
 
-        Map<String, Map<String, String[]>> tags = ElementTagConstant.TAG_CONSTANT;
+        Map<String, Map<String, String[]>> tags = BeaverTagConstant.TAG_CONSTANT;
         Map<String, String[]> attrs = tags.get(tagName);
         if (attrs == null) return null;
         final String[] values = attrs.get(attrName);

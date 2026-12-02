@@ -56,10 +56,20 @@ const SOURCE_SUPPLEMENT = {
   'b-table-edit': { attrs: ['table-data'] },
   'b-tree-table': { attrs: ['table-data'] },
 }
-// 约定式动态插槽名：由列配置 / 分区配置声明，文档插槽表无法穷举
+// 约定式动态插槽名：由分区配置声明，文档插槽表无法穷举
 const DYNAMIC_SLOTS = {
   'b-flex-box': /^item-\d+$/, // item-config[].tag
-  'b-table-edit': /^edit_\w+$/, // 列配置 editSlot
+}
+
+/** 属性值里声明的插槽名（如列配置的 scopedSlot / headerSlot / editSlot: 'name'），同样视为该元素的合法插槽 */
+const declaredSlots = (el) => {
+  const names = new Set()
+  for (const p of el.props) {
+    for (const m of (p.value ?? '').matchAll(/\b(?:scopedSlot|headerSlot|editSlot)\s*:\s*['"]([\w-]+)['"]/g)) {
+      names.add(m[1])
+    }
+  }
+  return names
 }
 
 // ============ 手工维护的组件骨架（Vue 模板语法） ============
@@ -497,46 +507,109 @@ const CURATED = {
   'b-table-only': `
 <b-table-only
   :table-data="rows"
-  :column-configs="columns"
+  :column-configs="[
+    { attr: { type: 'index', label: '序号', width: 60 } },
+    { attr: { prop: 'name', label: '名称', minWidth: 160 } },
+    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },
+    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },
+  ]"
   :table-loading="loading"
   height="320"
-/>`,
+>
+  <template #status="{ row }">
+    <b-tag :type="row.status === 1 ? 'success' : 'info'">
+      {{ row.status === 1 ? '启用' : '停用' }}
+    </b-tag>
+  </template>
+  <template #action="{ row }">
+    <b-button link type="primary" @click="handleEdit(row)">$X$</b-button>
+  </template>
+</b-table-only>`,
   'b-table-async': `
 <b-table-async
   ref="tableRef"
   :table-data="tableData"
-  :column-configs="columns"
-  :table-loading="loading"
+  :column-configs="[
+    { attr: { type: 'index', label: '序号', width: 60 } },
+    { attr: { prop: 'name', label: '名称', minWidth: 160 } },
+    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },
+    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },
+  ]"
   :input="{ take: 20, draw: 1 }"
+  auto-load
   @query-change="handleQueryChange"
-/>`,
+>
+  <template #status="{ row }">
+    <b-tag :type="row.status === 1 ? 'success' : 'info'">
+      {{ row.status === 1 ? '启用' : '停用' }}
+    </b-tag>
+  </template>
+  <template #action="{ row }">
+    <b-button link type="primary" @click="handleEdit(row)">$X$</b-button>
+  </template>
+</b-table-async>`,
   'b-table-report': `
 <b-table-report
   :table-data="rows"
-  :column-configs="columns"
+  :column-configs="[
+    { attr: { type: 'index', label: '序号', width: 60 } },
+    { attr: { prop: 'name', label: '名称', minWidth: 160 } },
+    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },
+    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },
+  ]"
   :pagination="{ currentSize: 20, pageSizes: [20, 50, 100] }"
-  :table-loading="loading"
-  height="320"
   @page-change="handlePageChange"
-/>`,
+>
+  <template #status="{ row }">
+    <b-tag :type="row.status === 1 ? 'success' : 'info'">
+      {{ row.status === 1 ? '启用' : '停用' }}
+    </b-tag>
+  </template>
+  <template #action="{ row }">
+    <b-button link type="primary" @click="handleEdit(row)">$X$</b-button>
+  </template>
+</b-table-report>`,
   'b-tree-table': `
 <b-tree-table
   :table-data="treeData"
-  :column-configs="columns"
+  :column-configs="[
+    { attr: { prop: 'name', label: '名称', minWidth: 200, treeNode: true } },
+    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },
+    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },
+  ]"
   row-key="id"
   :tree-config="{ children: 'children' }"
   height="360"
-/>`,
+>
+  <template #status="{ row }">
+    <b-tag :type="row.status === 1 ? 'success' : 'info'">
+      {{ row.status === 1 ? '启用' : '停用' }}
+    </b-tag>
+  </template>
+  <template #action="{ row }">
+    <b-button link type="primary" @click="handleEdit(row)">$X$</b-button>
+  </template>
+</b-tree-table>`,
   'b-table-edit': `
 <b-table-edit
   ref="tableRef"
-  :column-configs="columns"
   :table-data="rows"
+  :column-configs="[
+    { attr: { type: 'index', label: '序号', width: 60 } },
+    { attr: { prop: 'name', label: '名称', minWidth: 160, editSlot: 'editName' } },
+    { attr: { prop: 'remark', label: '备注', editRender: {} } },
+    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },
+  ]"
   :keyboard-config="{ enabled: true }"
   height="320"
 >
-  <template #edit_name="{ row }">
+  <template #editName="{ row }">
     <b-input v-model="row.name" size="small" />
+  </template>
+  <template #status="{ row }">
+    <b-tag :type="row.status === 1 ? 'success' : 'info'">
+      {{ row.status === 1 ? '启用' : '停用' }}
+    </b-tag>
   </template>
 </b-table-edit>`,
   'b-list': `
@@ -696,7 +769,9 @@ function tsxAttr(p) {
       return `v-model={${p.value}}`
     case 'on': {
       if (p.modifiers.length) throw new Error(`TSX 形态不支持事件修饰符：${p.raw}`)
-      const handler = isHandlerRef(p.value) ? p.value : `() => (${p.value})`
+      // 内联语句包一层箭头：调用表达式直接写 `() => handleEdit(row)`，其余（赋值等）加括号
+      const call = /^[\w$.]+\([\s\S]*\)$/.test(p.value)
+      const handler = isHandlerRef(p.value) ? p.value : call ? `() => ${p.value}` : `() => (${p.value})`
       return `${handlerName(p.arg)}={${handler}}`
     }
     default:
@@ -795,10 +870,18 @@ function renderChildren(nodes, indent, mode, src) {
   return lines
 }
 
+/** TSX 插槽参数补类型标注：`{ row }` → `{ row }: any`。
+ *  与项目里的 TSX 写法一致；严格模式下不带标注的解构参数会报隐式 any（已带标注的原样保留） */
+const typedParams = (params) => {
+  const p = params.trim()
+  return p && !p.includes(':') ? `${p}: any` : p
+}
+
 /** TSX 插槽条目：`name: (params) => 内容` */
 function renderTsxSlot(name, slot, indent, src) {
   const key = /^[A-Za-z_$][\w$]*$/.test(name) ? name : JSON.stringify(name)
-  const head = `${pad(indent)}${key}: ${slot.value ? `(${slot.value.trim()})` : '()'} => `
+  const params = slot.value ? typedParams(slot.value) : ''
+  const head = `${pad(indent)}${key}: ${params ? `(${params})` : '()'} => `
   const body = slot.children.filter((c) => !isWsOnly(c))
   const fits = (text) => displayWidth(head + text + ',') <= MAX_WIDTH
   // 纯文本内容 → 字符串字面量
@@ -930,6 +1013,7 @@ export function buildLiveTemplates({ tagData, directives, memberName, snapshot, 
       if (n.kind !== 'element') continue
       if (n.tag.startsWith('b-')) {
         const known = knownFor(n.tag)
+        const declared = declaredSlots(n)
         for (const p of n.props) {
           let name
           let ok = true
@@ -951,8 +1035,10 @@ export function buildLiveTemplates({ tagData, directives, memberName, snapshot, 
           const p = c.props.find((x) => x.kind === 'slot')
           const name = p.arg || 'default'
           const dynamic = DYNAMIC_SLOTS[n.tag]
-          if (!known.slots.has(name) && !(dynamic && dynamic.test(name))) {
-            throw new Error(`${label}：<${n.tag}> 的插槽 #${name} 不在组件数据中`)
+          if (!known.slots.has(name) && !declared.has(name) && !(dynamic && dynamic.test(name))) {
+            throw new Error(
+              `${label}：<${n.tag}> 的插槽 #${name} 既不在组件数据中，也未在该标签的属性值里声明（如列配置 scopedSlot: '${name}'）`,
+            )
           }
         }
       }

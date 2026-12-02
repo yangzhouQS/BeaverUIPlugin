@@ -1,8 +1,8 @@
-// beaver-ui 数据集 → IDEA 插件三件套数据（ElementTagConstant / DocumentConstant / live templates）
+// beaver-ui 数据集 → IDEA 插件三件套数据（BeaverTagConstant / DocumentConstant / live templates）
 // 用法：node scripts/gen-plugin-data.mjs
 // 数据源：data/beaver-ui@1.0.1.json（beaver-ui-mcp `npm run dataset:build` 从文档站提取）
 //        + beaver-ui/src/component.ts（B* 注册表 → b-* 标签的权威来源）
-// 产物：src/main/java/.../xml/ElementTagConstant.java（属性候选 + 插槽 + 全局指令）
+// 产物：src/main/java/.../xml/BeaverTagConstant.java（属性候选 + 插槽 + 全局指令）
 //       src/main/java/.../document/DocumentConstant.java（Ctrl+Q 速查 HTML）
 //       src/main/resources/beaver.xml（Live Templates：template + tsx 双形态）
 import fs from 'node:fs'
@@ -171,7 +171,7 @@ directives.push(
   { name: 'infinite-scroll-immediate', candidates: ['true', 'false'] },
 )
 
-// ============ 生成 1) ElementTagConstant.java ============
+// ============ 生成 1) BeaverTagConstant.java ============
 const javaEsc = (s) => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')
 const candArr = (list) => `new String[]{${list.map((v) => `"${javaEsc(v)}"`).join(', ')}}`
 
@@ -217,7 +217,7 @@ import java.util.Map;
  * TAG_SLOTS：标签 → 插槽名（#xxx 伪属性与 v-slot 补全用）
  * TAG_DIRECTIVES：全局指令及配套属性（任意标签可用）
  */
-public final class ElementTagConstant {
+public final class BeaverTagConstant {
     public static final Map<String, Map<String, String[]>> TAG_CONSTANT = new LinkedHashMap<>();
     /** 标签 → 插槽名列表（<template #xxx> 补全用） */
     public static final Map<String, String[]> TAG_SLOTS = new LinkedHashMap<>();
@@ -231,7 +231,7 @@ ${slotBlocks.join('\n')}
 ${directiveEntries.join('\n')}
     }
 
-    private ElementTagConstant() {}
+    private BeaverTagConstant() {}
 }
 `
 }
@@ -305,13 +305,13 @@ const { xml: templatesXml, stats: templateStats } = buildLiveTemplates({
 // ============ 写出 ============
 fs.mkdirSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'xml'), { recursive: true })
 fs.mkdirSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'document'), { recursive: true })
-fs.writeFileSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'xml', 'ElementTagConstant.java'), genTagConstant(), 'utf-8')
+fs.writeFileSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'xml', 'BeaverTagConstant.java'), genTagConstant(), 'utf-8')
 fs.writeFileSync(path.join(OUT_DIR, 'java', 'com', 'yearrow', 'beaverui', 'document', 'DocumentConstant.java'), genDocConstant(), 'utf-8')
 fs.writeFileSync(path.join(OUT_DIR, 'resources', 'beaver.xml'), templatesXml, 'utf-8')
 
 const totalAttrs = [...tagData.values()].reduce((n, d) => n + d.attrs.length, 0)
 const totalSlots = [...tagData.values()].reduce((n, d) => n + d.slots.length, 0)
-console.log(`generated: ElementTagConstant.java / DocumentConstant.java / beaver.xml`)
+console.log(`generated: BeaverTagConstant.java / DocumentConstant.java / beaver.xml`)
 console.log(`标签 ${tagData.size}｜属性 ${totalAttrs}｜插槽 ${totalSlots}｜全局指令 ${directives.length}`)
 console.log(
   `Live Templates ${templateStats.total} 条：标记形态 ${templateStats.markup} / TSX 形态 ${templateStats.tsx} / 脚本 ${templateStats.script}` +

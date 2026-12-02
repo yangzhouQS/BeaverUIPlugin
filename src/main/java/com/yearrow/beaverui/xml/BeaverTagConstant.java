@@ -11,7 +11,7 @@ import java.util.Map;
  * TAG_SLOTS：标签 → 插槽名（#xxx 伪属性与 v-slot 补全用）
  * TAG_DIRECTIVES：全局指令及配套属性（任意标签可用）
  */
-public final class ElementTagConstant {
+public final class BeaverTagConstant {
     public static final Map<String, Map<String, String[]>> TAG_CONSTANT = new LinkedHashMap<>();
     /** 标签 → 插槽名列表（<template #xxx> 补全用） */
     public static final Map<String, String[]> TAG_SLOTS = new LinkedHashMap<>();
@@ -2427,5 +2427,5 @@ public final class ElementTagConstant {
     TAG_DIRECTIVES.put("infinite-scroll-immediate", new String[]{"true", "false"});
     }
 
-    private ElementTagConstant() {}
+    private BeaverTagConstant() {}
 }

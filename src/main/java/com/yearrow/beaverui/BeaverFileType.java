@@ -6,11 +6,11 @@ import org.jetbrains.annotations.Nullable;
 
 import javax.swing.*;
 
-public class ElementFileType extends LanguageFileType {
-    public static final ElementFileType INSTANCE = new ElementFileType();
+public class BeaverFileType extends LanguageFileType {
+    public static final BeaverFileType INSTANCE = new BeaverFileType();
 
-    private ElementFileType() {
-        super(ElementLanguage.INSTANCE);
+    private BeaverFileType() {
+        super(BeaverLanguage.INSTANCE);
     }
 
     @NotNull
@@ -34,6 +34,6 @@ public class ElementFileType extends LanguageFileType {
     @Nullable
     @Override
     public Icon getIcon() {
-        return ElementIcons.FILE;
+        return BeaverIcons.FILE;
     }
 }

@@ -9,7 +9,7 @@ import com.intellij.psi.PsiFile;
 import com.intellij.psi.tree.IFileElementType;
 import org.jetbrains.annotations.NotNull;
 
-public class ElementParserDefinition extends HTMLParserDefinition {
+public class BeaverParserDefinition extends HTMLParserDefinition {
     @NotNull
     @Override
     public Lexer createLexer(Project project) {

@@ -19,7 +19,7 @@ import java.util.Map;
  * 标签自动完成
  * @author sjl
  */
-public class ElementTagNameProvider implements XmlElementDescriptorProvider, XmlTagNameProvider {
+public class BeaverTagNameProvider implements XmlElementDescriptorProvider, XmlTagNameProvider {
 
     /**
      * 添加属性元素标签
@@ -30,7 +30,7 @@ public class ElementTagNameProvider implements XmlElementDescriptorProvider, Xml
      */
     @Override
     public void addTagNameVariants(List<LookupElement> list, @NotNull XmlTag xmlTag, String s) {
-        for (Map.Entry<String, Map<String, String[]>> next : ElementTagConstant.TAG_CONSTANT.entrySet()) {
+        for (Map.Entry<String, Map<String, String[]>> next : BeaverTagConstant.TAG_CONSTANT.entrySet()) {
             list.add(LookupElementBuilder.create(next.getKey()).withInsertHandler(XmlTagInsertHandler.INSTANCE));
         }
     }
@@ -49,7 +49,7 @@ public class ElementTagNameProvider implements XmlElementDescriptorProvider, Xml
         final XmlElementDescriptor descriptor = nsDescriptor != null ? nsDescriptor.getElementDescriptor(xmlTag) : null;
         // 判断是否包含在特定处理标签内
         boolean special = false;
-        for (Map.Entry<String, Map<String, String[]>> next : ElementTagConstant.TAG_CONSTANT.entrySet()) {
+        for (Map.Entry<String, Map<String, String[]>> next : BeaverTagConstant.TAG_CONSTANT.entrySet()) {
             if (next.getKey().equals(xmlTag.getName())) {
                 special = true;
                 break;
@@ -59,6 +59,6 @@ public class ElementTagNameProvider implements XmlElementDescriptorProvider, Xml
             return null;
         }
 
-        return new ElementAnyXmlElementDescriptor(descriptor, nsDescriptor, xmlTag.getName());
+        return new BeaverAnyXmlElementDescriptor(descriptor, nsDescriptor, xmlTag.getName());
     }
 }

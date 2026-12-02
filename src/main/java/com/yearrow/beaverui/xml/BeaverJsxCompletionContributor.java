@@ -44,7 +44,7 @@ public class BeaverJsxCompletionContributor extends CompletionContributor implem
             if (lt >= 0) {
                 String afterLt = prefixAll.substring(lt + 1);
                 if (afterLt.matches("b[\\w-]*") && !afterLt.contains(" ") && !prefixAll.substring(0, lt).trim().endsWith("=")) {
-                    for (String tag : ElementTagConstant.TAG_CONSTANT.keySet()) {
+                    for (String tag : BeaverTagConstant.TAG_CONSTANT.keySet()) {
                         result.addElement(LookupElementBuilder.create(tag));
                     }
                     return;
@@ -54,13 +54,13 @@ public class BeaverJsxCompletionContributor extends CompletionContributor implem
             // 定位光标所属标签名（属性名/属性值场景需要）
             String tagName = findEnclosingTag(text, offset);
             if (tagName == null) return;
-            Map<String, String[]> attrs = ElementTagConstant.TAG_CONSTANT.get(tagName);
+            Map<String, String[]> attrs = BeaverTagConstant.TAG_CONSTANT.get(tagName);
             if (attrs == null) return;
 
             // 场景 1.5：插槽名——光标处于标签的 {{ ... }} 插槽对象内（TSX 双花括号插槽），
             // 提供 `slotName: () => ` 形式候选
             if (inSlotObject(text, offset)) {
-                String[] slots = ElementTagConstant.TAG_SLOTS.get(tagName);
+                String[] slots = BeaverTagConstant.TAG_SLOTS.get(tagName);
                 if (slots != null && slots.length > 0) {
                     for (String slot : slots) {
                         result.addElement(LookupElementBuilder.create(slot + ": () => "));
@@ -133,7 +133,7 @@ public class BeaverJsxCompletionContributor extends CompletionContributor implem
                     else break;
                 }
                 String n = name.toString();
-                return ElementTagConstant.TAG_CONSTANT.containsKey(n) ? n : null;
+                return BeaverTagConstant.TAG_CONSTANT.containsKey(n) ? n : null;
             }
         }
         return null;

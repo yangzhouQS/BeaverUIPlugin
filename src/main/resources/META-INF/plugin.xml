@@ -10,7 +10,7 @@
         Beaver UI 组件库的 JetBrains IDE 开发辅助插件：提供 b-* 标签自动补全、属性名与属性值提示、
         组件速查文档（Ctrl+Q，链接至组件官网）以及每个标签的代码模板（Live Templates，标记 / TSX 双形态）。<br>
         内置数据对应 beaver-ui 1.0.1：105 个 b-* 标签（含全部子组件与 table-kit / list-kit 套件）、1648 条属性候选、插槽名补全（模板 #xxx 与 TSX {{ }} 双形态）、全局指令补全（v-loading / v-auto-tip / v-highlight-query / v-infinite-scroll），模板段与 TSX/JSX 双形态均可正常使用。<br>
-        基于 <a href="https://github.com/jiaolong1021/ElementPlugin">ElementPlugin</a>（element-ui 插件，已停止维护）
+        基于 <a href="https://github.com/jiaolong1021/BeaverUIPlugin">BeaverUIPlugin</a>（element-ui 插件，已停止维护）
         二次开发重构，感谢原作者。
 ]]></description>
 
@@ -35,20 +35,20 @@
     <depends>org.jetbrains.plugins.vue</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <fileTypeFactory implementation="com.yearrow.beaverui.ElementFileTypeFactory" />
+        <fileTypeFactory implementation="com.yearrow.beaverui.BeaverFileTypeFactory" />
         <!--<lang.parserDefinition language="element" implementationClass="com.elementent.language.elementParserDefinition"/>-->
 
         <!-- live templates -->
-        <defaultLiveTemplatesProvider implementation="com.yearrow.beaverui.ElementTemplatesProvider"/>
+        <defaultLiveTemplatesProvider implementation="com.yearrow.beaverui.BeaverTemplatesProvider"/>
 
         <!-- quick documentation (Ctrl+Q)：HTML/.vue 模板段 + TSX/JSX（TypeScript 语言域） -->
         <lang.documentationProvider language="HTML" implementationClass="com.yearrow.beaverui.document.DocumentProvider" order="first"/>
         <lang.documentationProvider language="TypeScript" implementationClass="com.yearrow.beaverui.document.DocumentProvider" order="first"/>
 
         <!-- tag completion / attribute hints -->
-        <xml.tagNameProvider implementation="com.yearrow.beaverui.xml.ElementTagNameProvider"/>
-        <xml.elementDescriptorProvider implementation="com.yearrow.beaverui.xml.ElementTagNameProvider" order="first"/>
-        <xml.attributeDescriptorsProvider implementation="com.yearrow.beaverui.xml.ElementAttributesProvider" />
+        <xml.tagNameProvider implementation="com.yearrow.beaverui.xml.BeaverTagNameProvider"/>
+        <xml.elementDescriptorProvider implementation="com.yearrow.beaverui.xml.BeaverTagNameProvider" order="first"/>
+        <xml.attributeDescriptorsProvider implementation="com.yearrow.beaverui.xml.BeaverAttributesProvider" />
 
         <!-- TSX/JSX（Vue JSX）补全：标签名/属性名/属性值（文本启发式） -->
         <completion.contributor language="TypeScript" implementationClass="com.yearrow.beaverui.xml.BeaverJsxCompletionContributor"/>

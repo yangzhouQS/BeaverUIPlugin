@@ -77,7 +77,7 @@ public class BeaverAttrAction extends AnAction {
             p++;
         }
         String tag = tagName.toString();
-        Map<String, Map<String, String[]>> tags = ElementTagConstant.TAG_CONSTANT;
+        Map<String, Map<String, String[]>> tags = BeaverTagConstant.TAG_CONSTANT;
         Map<String, String[]> attrs = tags.get(tag);
         if (attrs == null) return;
         // 从标签名后到光标，取最后一个完整/进行中的属性名
@@ -111,7 +111,7 @@ public class BeaverAttrAction extends AnAction {
 
     /** 弹候选并插入（attribute 为 null 时用文本方式写值）；末项为在线文档跳转入口 */
     private static void showCandidates(Editor editor, String tagName, String attrName, @Nullable XmlAttribute attribute) {
-        Map<String, Map<String, String[]>> tags = ElementTagConstant.TAG_CONSTANT;
+        Map<String, Map<String, String[]>> tags = BeaverTagConstant.TAG_CONSTANT;
         Map<String, String[]> attrs = tags.get(tagName);
         if (attrs == null) return;
         final String[] values = attrs.get(attrName);

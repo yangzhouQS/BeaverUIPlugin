@@ -24,12 +24,13 @@ Beaver UI 组件库的 JetBrains IDE（IDEA / WebStorm）开发辅助插件。
 | 形态 | 缩写 | 展开结果 | 生效位置 |
 | --- | --- | --- | --- |
 | 标记形态 | `b<组件名>`，如 `bTableAsync` | Vue 模板语法 | .vue `<template>`、.html、.xml |
-| TSX 形态 | `b<组件名>Tsx`，如 `bTableAsyncTsx` | Vue JSX 语法（插槽写成 `{{ name: () => ... }}`） | .tsx、.jsx、.vue `<script lang="tsx">` |
+| TSX 形态 | `b<组件名>Tsx`，如 `bTableAsyncTsx` | Vue JSX 语法（插槽写成 `{{ name: () => ... }}`） | .tsx、.vue `<script lang="tsx">`（`.jsx` 见下方说明） |
 
 缩写由标签名机械得出（`b-table-async` → `bTableAsync` / `bTableAsyncTsx`），共 106 × 2 条；另有脚本语句模板 `bMessage`（展开为 `BMessage.success('$X$')`）。
 
 - `$X$` 是展开后的输入点；没有输入点的简单组件把光标留在标签内，可直接 Ctrl+Space 补全属性
-- TSX 形态由标记源码自动转换：`:a="b"` → `a={b}`、`@query-change` → `onQueryChange`、`<template #footer>` → `{{ footer: () => ... }}`、`v-for` → `.map()`
+- TSX 形态由标记源码自动转换：`:a="b"` → `a={b}`、`@query-change` → `onQueryChange`、`<template #footer>` → `{{ footer: () => ... }}`、`v-for` → `.map()`；带参数的插槽补类型标注（`#item="{ row }"` → `item: ({ row }: any) => ...`），与项目里的 TSX 写法一致，也避免严格模式下的隐式 any
+- 表格套件（TableOnly / TableAsync / TableReport / TableEdit / TreeTable）的骨架内联了列配置和插槽，展开即是可渲染的基础结构
 - 生成时会用 Vue / TypeScript 编译器校验两种形态的语法，并逐个核对属性、事件、插槽名是否存在于组件数据，写错即生成失败
 
 骨架源码在 `scripts/live-templates.mjs` 的 `CURATED`，只写 Vue 模板语法一份；没有手工骨架的新标签会按数据自动生成最小骨架。
@@ -45,6 +46,8 @@ context ID 以 IDE 2024.2 发行版内置 liveTemplates 实测校准（`TSX` / `
 | 脚本语句（bMessage） | `VUE_SCRIPT`、`TS_STATEMENT` / `JS_STATEMENT` 及 TOP_LEVEL 变体 |
 
 标记形态不再挂到 TSX / JSX 上下文：每个标签都有对应的 TSX 形态，避免在 .tsx 里展开出 `<template #slot>` 这类 JSX 不认的语法。
+
+TSX 形态按 TypeScript 写法生成，插槽参数带 `: any` 标注。`.jsx` 是纯 JavaScript，在其中展开带插槽参数的模板（如表格套件、列表、弹窗）会多出类型标注，需要手动删掉。
 
 写入 XML 时换行编码为 `&#10;`，并开启「按代码风格重新格式化」——XML 解析器会把属性值里的真实换行归一成空格，直接写会让多行模板在 IDE 里被压成一行。
 

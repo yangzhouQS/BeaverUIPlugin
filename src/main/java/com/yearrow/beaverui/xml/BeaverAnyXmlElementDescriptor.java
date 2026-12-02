@@ -20,10 +20,10 @@ import org.jetbrains.annotations.Nullable;
 /**
  * 扩展xmlElementDescriptor, 定制自己的元素描述
  */
-public class ElementAnyXmlElementDescriptor extends AnyXmlElementDescriptor implements XmlElementDescriptor {
+public class BeaverAnyXmlElementDescriptor extends AnyXmlElementDescriptor implements XmlElementDescriptor {
     private final String name;
 
-    public ElementAnyXmlElementDescriptor(XmlElementDescriptor xmlElementDescriptor, XmlNSDescriptor xmlNSDescriptor, String name) {
+    public BeaverAnyXmlElementDescriptor(XmlElementDescriptor xmlElementDescriptor, XmlNSDescriptor xmlNSDescriptor, String name) {
         super(xmlElementDescriptor, xmlNSDescriptor);
         this.name = name;
     }

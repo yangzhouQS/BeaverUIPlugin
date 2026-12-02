@@ -7,7 +7,7 @@ import com.intellij.psi.xml.XmlElement;
 import com.intellij.util.ArrayUtil;
 import com.intellij.xml.impl.BasicXmlAttributeDescriptor;
 import com.intellij.xml.impl.XmlAttributeDescriptorEx;
-import com.yearrow.beaverui.ElementIcons;
+import com.yearrow.beaverui.BeaverIcons;
 import org.jetbrains.annotations.NonNls;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -17,12 +17,12 @@ import javax.swing.*;
 /**
  * @author sjl
  */
-public class ElementAttributeDescriptor extends BasicXmlAttributeDescriptor implements XmlAttributeDescriptorEx, PsiPresentableMetaData {
+public class BeaverAttributeDescriptor extends BasicXmlAttributeDescriptor implements XmlAttributeDescriptorEx, PsiPresentableMetaData {
     protected final Project project;
     private final String attributeName;
     private String[] attributeValues = null;
 
-    public ElementAttributeDescriptor(final Project project, String attributeName, String[] attributeValues) {
+    public BeaverAttributeDescriptor(final Project project, String attributeName, String[] attributeValues) {
         this.project = project;
         this.attributeName = attributeName;
         this.attributeValues = attributeValues;
@@ -107,6 +107,6 @@ public class ElementAttributeDescriptor extends BasicXmlAttributeDescriptor impl
     @Nullable
     @Override
     public Icon getIcon() {
-        return ElementIcons.FILE;
+        return BeaverIcons.FILE;
     }
 }

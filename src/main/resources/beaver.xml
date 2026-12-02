@@ -380,7 +380,7 @@
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bFilterItemTsx" value="&lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80px&quot;&gt;&#10;  {{&#10;    default: ({ id }) =&gt; (&#10;      &lt;b-input id={id} v-model={form.keyword} placeholder=&quot;请输入&quot; clearable /&gt;&#10;    ),&#10;  }}&#10;&lt;/b-filter-item&gt;" description="b-filter-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bFilterItemTsx" value="&lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80px&quot;&gt;&#10;  {{&#10;    default: ({ id }: any) =&gt; (&#10;      &lt;b-input id={id} v-model={form.keyword} placeholder=&quot;请输入&quot; clearable /&gt;&#10;    ),&#10;  }}&#10;&lt;/b-filter-item&gt;" description="b-filter-item 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
@@ -561,7 +561,7 @@
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bListTsx" value="&lt;b-list&#10;  data={items}&#10;  item-key=&quot;id&quot;&#10;  mode=&quot;async&quot;&#10;  pager-config={{ pageSize: 20, pageSizes: [10, 20, 50] }}&#10;  loading={loading}&#10;  onQueryChange={fetchPage}&#10;&gt;&#10;  {{&#10;    item: ({ row, index }) =&gt; &lt;div&gt;#{index} {row.name}&lt;/div&gt;,&#10;  }}&#10;&lt;/b-list&gt;" description="b-list 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bListTsx" value="&lt;b-list&#10;  data={items}&#10;  item-key=&quot;id&quot;&#10;  mode=&quot;async&quot;&#10;  pager-config={{ pageSize: 20, pageSizes: [10, 20, 50] }}&#10;  loading={loading}&#10;  onQueryChange={fetchPage}&#10;&gt;&#10;  {{&#10;    item: ({ row, index }: any) =&gt; &lt;div&gt;#{index} {row.name}&lt;/div&gt;,&#10;  }}&#10;&lt;/b-list&gt;" description="b-list 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
       <option name="TSX_HTML" value="true"/>
       <option name="JSX_HTML" value="true"/>
@@ -958,7 +958,7 @@
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bToolBarTsx" value="&lt;b-tool-bar filter-gutter={8} divider&gt;&#10;  {{&#10;    filter: () =&gt; (&#10;      &lt;b-col span={8}&gt;&#10;        &lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80px&quot;&gt;&#10;          {{&#10;            default: ({ id }) =&gt; (&#10;              &lt;b-input&#10;                id={id}&#10;                v-model={form.keyword}&#10;                placeholder=&quot;请输入&quot;&#10;                clearable&#10;              /&gt;&#10;            ),&#10;          }}&#10;        &lt;/b-filter-item&gt;&#10;      &lt;/b-col&gt;&#10;    ),&#10;    tool: () =&gt; (&#10;      &lt;&gt;&#10;        &lt;b-button type=&quot;primary&quot; onClick={onSearch}&gt;查询&lt;/b-button&gt;&#10;        &lt;b-button onClick={onReset}&gt;重置&lt;/b-button&gt;&#10;      &lt;/&gt;&#10;    ),&#10;  }}&#10;&lt;/b-tool-bar&gt;" description="b-tool-bar 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bToolBarTsx" value="&lt;b-tool-bar filter-gutter={8} divider&gt;&#10;  {{&#10;    filter: () =&gt; (&#10;      &lt;b-col span={8}&gt;&#10;        &lt;b-filter-item label=&quot;$X$&quot; label-width=&quot;80px&quot;&gt;&#10;          {{&#10;            default: ({ id }: any) =&gt; (&#10;              &lt;b-input&#10;                id={id}&#10;                v-model={form.keyword}&#10;                placeholder=&quot;请输入&quot;&#10;                clearable&#10;              /&gt;&#10;            ),&#10;          }}&#10;        &lt;/b-filter-item&gt;&#10;      &lt;/b-col&gt;&#10;    ),&#10;    tool: () =&gt; (&#10;      &lt;&gt;&#10;        &lt;b-button type=&quot;primary&quot; onClick={onSearch}&gt;查询&lt;/b-button&gt;&#10;        &lt;b-button onClick={onReset}&gt;重置&lt;/b-button&gt;&#10;      &lt;/&gt;&#10;    ),&#10;  }}&#10;&lt;/b-tool-bar&gt;" description="b-tool-bar 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
@@ -1512,70 +1512,78 @@
       <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTableOnly" value="&lt;b-table-only&#10;  :table-data=&quot;rows&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  :table-loading=&quot;loading&quot;&#10;  height=&quot;320&quot;&#10;/&gt;" description="b-table-only 组件骨架" toReformat="true" toShortenFQNames="true">
+  <template name="bTableOnly" value="&lt;b-table-only&#10;  :table-data=&quot;rows&quot;&#10;  :column-configs=&quot;[&#10;    { attr: { type: 'index', label: '序号', width: 60 } },&#10;    { attr: { prop: 'name', label: '名称', minWidth: 160 } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },&#10;  ]&quot;&#10;  :table-loading=&quot;loading&quot;&#10;  height=&quot;320&quot;&#10;&gt;&#10;  &lt;template #status=&quot;{ row }&quot;&gt;&#10;    &lt;b-tag :type=&quot;row.status === 1 ? 'success' : 'info'&quot;&gt;&#10;      {{ row.status === 1 ? '启用' : '停用' }}&#10;    &lt;/b-tag&gt;&#10;  &lt;/template&gt;&#10;  &lt;template #action=&quot;{ row }&quot;&gt;&#10;    &lt;b-button link type=&quot;primary&quot; @click=&quot;handleEdit(row)&quot;&gt;$X$&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-table-only&gt;" description="b-table-only 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="HTML" value="true"/>
       <option name="XML" value="true"/>
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTableOnlyTsx" value="&lt;b-table-only&#10;  table-data={rows}&#10;  column-configs={columns}&#10;  table-loading={loading}&#10;  height=&quot;320&quot;&#10;/&gt;" description="b-table-only 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bTableOnlyTsx" value="&lt;b-table-only&#10;  table-data={rows}&#10;  column-configs={[&#10;    { attr: { type: 'index', label: '序号', width: 60 } },&#10;    { attr: { prop: 'name', label: '名称', minWidth: 160 } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },&#10;  ]}&#10;  table-loading={loading}&#10;  height=&quot;320&quot;&#10;&gt;&#10;  {{&#10;    status: ({ row }: any) =&gt; (&#10;      &lt;b-tag type={row.status === 1 ? 'success' : 'info'}&gt;&#10;        {row.status === 1 ? '启用' : '停用'}&#10;      &lt;/b-tag&gt;&#10;    ),&#10;    action: ({ row }: any) =&gt; (&#10;      &lt;b-button link type=&quot;primary&quot; onClick={() =&gt; handleEdit(row)}&gt;&#10;        $X$&#10;      &lt;/b-button&gt;&#10;    ),&#10;  }}&#10;&lt;/b-table-only&gt;" description="b-table-only 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
       <option name="JSX_HTML" value="true"/>
       <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTableAsync" value="&lt;b-table-async&#10;  ref=&quot;tableRef&quot;&#10;  :table-data=&quot;tableData&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  :table-loading=&quot;loading&quot;&#10;  :input=&quot;{ take: 20, draw: 1 }&quot;&#10;  @query-change=&quot;handleQueryChange&quot;&#10;/&gt;" description="b-table-async 组件骨架" toReformat="true" toShortenFQNames="true">
+  <template name="bTableAsync" value="&lt;b-table-async&#10;  ref=&quot;tableRef&quot;&#10;  :table-data=&quot;tableData&quot;&#10;  :column-configs=&quot;[&#10;    { attr: { type: 'index', label: '序号', width: 60 } },&#10;    { attr: { prop: 'name', label: '名称', minWidth: 160 } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },&#10;  ]&quot;&#10;  :input=&quot;{ take: 20, draw: 1 }&quot;&#10;  auto-load&#10;  @query-change=&quot;handleQueryChange&quot;&#10;&gt;&#10;  &lt;template #status=&quot;{ row }&quot;&gt;&#10;    &lt;b-tag :type=&quot;row.status === 1 ? 'success' : 'info'&quot;&gt;&#10;      {{ row.status === 1 ? '启用' : '停用' }}&#10;    &lt;/b-tag&gt;&#10;  &lt;/template&gt;&#10;  &lt;template #action=&quot;{ row }&quot;&gt;&#10;    &lt;b-button link type=&quot;primary&quot; @click=&quot;handleEdit(row)&quot;&gt;$X$&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-table-async&gt;" description="b-table-async 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="HTML" value="true"/>
       <option name="XML" value="true"/>
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTableAsyncTsx" value="&lt;b-table-async&#10;  ref={tableRef}&#10;  table-data={tableData}&#10;  column-configs={columns}&#10;  table-loading={loading}&#10;  input={{ take: 20, draw: 1 }}&#10;  onQueryChange={handleQueryChange}&#10;/&gt;" description="b-table-async 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bTableAsyncTsx" value="&lt;b-table-async&#10;  ref={tableRef}&#10;  table-data={tableData}&#10;  column-configs={[&#10;    { attr: { type: 'index', label: '序号', width: 60 } },&#10;    { attr: { prop: 'name', label: '名称', minWidth: 160 } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },&#10;  ]}&#10;  input={{ take: 20, draw: 1 }}&#10;  auto-load&#10;  onQueryChange={handleQueryChange}&#10;&gt;&#10;  {{&#10;    status: ({ row }: any) =&gt; (&#10;      &lt;b-tag type={row.status === 1 ? 'success' : 'info'}&gt;&#10;        {row.status === 1 ? '启用' : '停用'}&#10;      &lt;/b-tag&gt;&#10;    ),&#10;    action: ({ row }: any) =&gt; (&#10;      &lt;b-button link type=&quot;primary&quot; onClick={() =&gt; handleEdit(row)}&gt;&#10;        $X$&#10;      &lt;/b-button&gt;&#10;    ),&#10;  }}&#10;&lt;/b-table-async&gt;" description="b-table-async 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
       <option name="JSX_HTML" value="true"/>
       <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTableReport" value="&lt;b-table-report&#10;  :table-data=&quot;rows&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  :pagination=&quot;{ currentSize: 20, pageSizes: [20, 50, 100] }&quot;&#10;  :table-loading=&quot;loading&quot;&#10;  height=&quot;320&quot;&#10;  @page-change=&quot;handlePageChange&quot;&#10;/&gt;" description="b-table-report 组件骨架" toReformat="true" toShortenFQNames="true">
+  <template name="bTableReport" value="&lt;b-table-report&#10;  :table-data=&quot;rows&quot;&#10;  :column-configs=&quot;[&#10;    { attr: { type: 'index', label: '序号', width: 60 } },&#10;    { attr: { prop: 'name', label: '名称', minWidth: 160 } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },&#10;  ]&quot;&#10;  :pagination=&quot;{ currentSize: 20, pageSizes: [20, 50, 100] }&quot;&#10;  @page-change=&quot;handlePageChange&quot;&#10;&gt;&#10;  &lt;template #status=&quot;{ row }&quot;&gt;&#10;    &lt;b-tag :type=&quot;row.status === 1 ? 'success' : 'info'&quot;&gt;&#10;      {{ row.status === 1 ? '启用' : '停用' }}&#10;    &lt;/b-tag&gt;&#10;  &lt;/template&gt;&#10;  &lt;template #action=&quot;{ row }&quot;&gt;&#10;    &lt;b-button link type=&quot;primary&quot; @click=&quot;handleEdit(row)&quot;&gt;$X$&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-table-report&gt;" description="b-table-report 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="HTML" value="true"/>
       <option name="XML" value="true"/>
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTableReportTsx" value="&lt;b-table-report&#10;  table-data={rows}&#10;  column-configs={columns}&#10;  pagination={{ currentSize: 20, pageSizes: [20, 50, 100] }}&#10;  table-loading={loading}&#10;  height=&quot;320&quot;&#10;  onPageChange={handlePageChange}&#10;/&gt;" description="b-table-report 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bTableReportTsx" value="&lt;b-table-report&#10;  table-data={rows}&#10;  column-configs={[&#10;    { attr: { type: 'index', label: '序号', width: 60 } },&#10;    { attr: { prop: 'name', label: '名称', minWidth: 160 } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },&#10;  ]}&#10;  pagination={{ currentSize: 20, pageSizes: [20, 50, 100] }}&#10;  onPageChange={handlePageChange}&#10;&gt;&#10;  {{&#10;    status: ({ row }: any) =&gt; (&#10;      &lt;b-tag type={row.status === 1 ? 'success' : 'info'}&gt;&#10;        {row.status === 1 ? '启用' : '停用'}&#10;      &lt;/b-tag&gt;&#10;    ),&#10;    action: ({ row }: any) =&gt; (&#10;      &lt;b-button link type=&quot;primary&quot; onClick={() =&gt; handleEdit(row)}&gt;&#10;        $X$&#10;      &lt;/b-button&gt;&#10;    ),&#10;  }}&#10;&lt;/b-table-report&gt;" description="b-table-report 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
       <option name="JSX_HTML" value="true"/>
       <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTreeTable" value="&lt;b-tree-table&#10;  :table-data=&quot;treeData&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  row-key=&quot;id&quot;&#10;  :tree-config=&quot;{ children: 'children' }&quot;&#10;  height=&quot;360&quot;&#10;/&gt;" description="b-tree-table 组件骨架" toReformat="true" toShortenFQNames="true">
+  <template name="bTreeTable" value="&lt;b-tree-table&#10;  :table-data=&quot;treeData&quot;&#10;  :column-configs=&quot;[&#10;    { attr: { prop: 'name', label: '名称', minWidth: 200, treeNode: true } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },&#10;  ]&quot;&#10;  row-key=&quot;id&quot;&#10;  :tree-config=&quot;{ children: 'children' }&quot;&#10;  height=&quot;360&quot;&#10;&gt;&#10;  &lt;template #status=&quot;{ row }&quot;&gt;&#10;    &lt;b-tag :type=&quot;row.status === 1 ? 'success' : 'info'&quot;&gt;&#10;      {{ row.status === 1 ? '启用' : '停用' }}&#10;    &lt;/b-tag&gt;&#10;  &lt;/template&gt;&#10;  &lt;template #action=&quot;{ row }&quot;&gt;&#10;    &lt;b-button link type=&quot;primary&quot; @click=&quot;handleEdit(row)&quot;&gt;$X$&lt;/b-button&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-tree-table&gt;" description="b-tree-table 组件骨架" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="HTML" value="true"/>
       <option name="XML" value="true"/>
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTreeTableTsx" value="&lt;b-tree-table&#10;  table-data={treeData}&#10;  column-configs={columns}&#10;  row-key=&quot;id&quot;&#10;  tree-config={{ children: 'children' }}&#10;  height=&quot;360&quot;&#10;/&gt;" description="b-tree-table 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bTreeTableTsx" value="&lt;b-tree-table&#10;  table-data={treeData}&#10;  column-configs={[&#10;    { attr: { prop: 'name', label: '名称', minWidth: 200, treeNode: true } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;    { attr: { label: '操作', width: 100, scopedSlot: 'action' } },&#10;  ]}&#10;  row-key=&quot;id&quot;&#10;  tree-config={{ children: 'children' }}&#10;  height=&quot;360&quot;&#10;&gt;&#10;  {{&#10;    status: ({ row }: any) =&gt; (&#10;      &lt;b-tag type={row.status === 1 ? 'success' : 'info'}&gt;&#10;        {row.status === 1 ? '启用' : '停用'}&#10;      &lt;/b-tag&gt;&#10;    ),&#10;    action: ({ row }: any) =&gt; (&#10;      &lt;b-button link type=&quot;primary&quot; onClick={() =&gt; handleEdit(row)}&gt;&#10;        $X$&#10;      &lt;/b-button&gt;&#10;    ),&#10;  }}&#10;&lt;/b-tree-table&gt;" description="b-tree-table 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+    <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
       <option name="JSX_HTML" value="true"/>
       <option name="VUE_SCRIPT" value="true"/>
     </context>
   </template>
-  <template name="bTableEdit" value="&lt;b-table-edit&#10;  ref=&quot;tableRef&quot;&#10;  :column-configs=&quot;columns&quot;&#10;  :table-data=&quot;rows&quot;&#10;  :keyboard-config=&quot;{ enabled: true }&quot;&#10;  height=&quot;320&quot;&#10;&gt;&#10;  &lt;template #edit_name=&quot;{ row }&quot;&gt;&#10;    &lt;b-input v-model=&quot;row.name&quot; size=&quot;small&quot; /&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-table-edit&gt;" description="b-table-edit 组件骨架" toReformat="true" toShortenFQNames="true">
+  <template name="bTableEdit" value="&lt;b-table-edit&#10;  ref=&quot;tableRef&quot;&#10;  :table-data=&quot;rows&quot;&#10;  :column-configs=&quot;[&#10;    { attr: { type: 'index', label: '序号', width: 60 } },&#10;    { attr: { prop: 'name', label: '名称', minWidth: 160, editSlot: 'editName' } },&#10;    { attr: { prop: 'remark', label: '备注', editRender: {} } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;  ]&quot;&#10;  :keyboard-config=&quot;{ enabled: true }&quot;&#10;  height=&quot;320&quot;&#10;&gt;&#10;  &lt;template #editName=&quot;{ row }&quot;&gt;&#10;    &lt;b-input v-model=&quot;row.name&quot; size=&quot;small&quot; /&gt;&#10;  &lt;/template&gt;&#10;  &lt;template #status=&quot;{ row }&quot;&gt;&#10;    &lt;b-tag :type=&quot;row.status === 1 ? 'success' : 'info'&quot;&gt;&#10;      {{ row.status === 1 ? '启用' : '停用' }}&#10;    &lt;/b-tag&gt;&#10;  &lt;/template&gt;&#10;&lt;/b-table-edit&gt;" description="b-table-edit 组件骨架" toReformat="true" toShortenFQNames="true">
     <context>
       <option name="HTML" value="true"/>
       <option name="XML" value="true"/>
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bTableEditTsx" value="&lt;b-table-edit&#10;  ref={tableRef}&#10;  column-configs={columns}&#10;  table-data={rows}&#10;  keyboard-config={{ enabled: true }}&#10;  height=&quot;320&quot;&#10;&gt;&#10;  {{&#10;    edit_name: ({ row }) =&gt; (&#10;      &lt;b-input v-model={row.name} size=&quot;small&quot; /&gt;&#10;    ),&#10;  }}&#10;&lt;/b-table-edit&gt;" description="b-table-edit 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bTableEditTsx" value="&lt;b-table-edit&#10;  ref={tableRef}&#10;  table-data={rows}&#10;  column-configs={[&#10;    { attr: { type: 'index', label: '序号', width: 60 } },&#10;    { attr: { prop: 'name', label: '名称', minWidth: 160, editSlot: 'editName' } },&#10;    { attr: { prop: 'remark', label: '备注', editRender: {} } },&#10;    { attr: { prop: 'status', label: '状态', width: 100, scopedSlot: 'status' } },&#10;  ]}&#10;  keyboard-config={{ enabled: true }}&#10;  height=&quot;320&quot;&#10;&gt;&#10;  {{&#10;    editName: ({ row }: any) =&gt; (&#10;      &lt;b-input v-model={row.name} size=&quot;small&quot; /&gt;&#10;    ),&#10;    status: ({ row }: any) =&gt; (&#10;      &lt;b-tag type={row.status === 1 ? 'success' : 'info'}&gt;&#10;        {row.status === 1 ? '启用' : '停用'}&#10;      &lt;/b-tag&gt;&#10;    ),&#10;  }}&#10;&lt;/b-table-edit&gt;" description="b-table-edit 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <context>
       <option name="TSX_HTML" value="true"/>
       <option name="JSX_HTML" value="true"/>
@@ -1590,7 +1598,7 @@
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bListOnlyTsx" value="&lt;b-list-only list-data={rows} height=&quot;240&quot; fill wrap&gt;&#10;  {{&#10;    item: ({ row }) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-only&gt;" description="b-list-only 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bListOnlyTsx" value="&lt;b-list-only list-data={rows} height=&quot;240&quot; fill wrap&gt;&#10;  {{&#10;    item: ({ row }: any) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-only&gt;" description="b-list-only 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
@@ -1606,7 +1614,7 @@
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bListAsyncTsx" value="&lt;b-list-async&#10;  list-data={listData}&#10;  input={{ take: 20, draw: 1 }}&#10;  loading={loading}&#10;  height=&quot;240&quot;&#10;  onQueryChange={handleQueryChange}&#10;&gt;&#10;  {{&#10;    item: ({ row }) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-async&gt;" description="b-list-async 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bListAsyncTsx" value="&lt;b-list-async&#10;  list-data={listData}&#10;  input={{ take: 20, draw: 1 }}&#10;  loading={loading}&#10;  height=&quot;240&quot;&#10;  onQueryChange={handleQueryChange}&#10;&gt;&#10;  {{&#10;    item: ({ row }: any) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-async&gt;" description="b-list-async 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
@@ -1622,7 +1630,7 @@
       <option name="VUE_TEMPLATE" value="true"/>
     </context>
   </template>
-  <template name="bListReportTsx" value="&lt;b-list-report list-data={rows} height=&quot;240&quot;&gt;&#10;  {{&#10;    item: ({ row }) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-report&gt;" description="b-list-report 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
+  <template name="bListReportTsx" value="&lt;b-list-report list-data={rows} height=&quot;240&quot;&gt;&#10;  {{&#10;    item: ({ row }: any) =&gt; &lt;b-box&gt;{row.$X$}&lt;/b-box&gt;,&#10;  }}&#10;&lt;/b-list-report&gt;" description="b-list-report 组件骨架（TSX）" toReformat="true" toShortenFQNames="true">
     <variable name="X" expression="" defaultValue="" alwaysStopAt="true"/>
     <context>
       <option name="TSX_HTML" value="true"/>
