@@ -8,11 +8,12 @@
 
     <description><![CDATA[
         Beaver UI 组件库的 JetBrains IDE 开发辅助插件：提供 b-* 标签自动补全、属性名与属性值提示、
-        组件速查文档（Ctrl+Q，链接至组件官网）以及每个标签的代码模板（Live Templates，标记 / TSX 双形态）。<br>
+        组件速查文档（Ctrl+Q，链接至组件官网）、每个标签的代码模板（Live Templates，标记 / TSX 双形态）、
+        函数式 API 补全（BMessage / BNotification / BMessageBox 方法）以及 CSS 变量补全（--b-*）。<br>
         内置数据对应 beaver-ui 1.0.1：105 个 b-* 标签（含全部子组件与 table-kit / list-kit 套件）、1648 条属性候选、插槽名补全（模板 #xxx 与 TSX {{ }} 双形态）、全局指令补全（v-loading / v-auto-tip / v-highlight-query / v-infinite-scroll），模板段与 TSX/JSX 双形态均可正常使用。<br>
         基于 <a href="https://github.com/jiaolong1021/BeaverUIPlugin">BeaverUIPlugin</a>（element-ui 插件，已停止维护）
         二次开发重构，感谢原作者。
-]]></description>
+    ]]></description>
 
     <change-notes><![CDATA[
       1.1.0：Live Templates context 修正——TSX/JSX 为平台从未注册的无效 ID（模板在 .tsx 中
@@ -24,6 +25,8 @@
       Live Templates 重做：全部 106 个标签各有标记形态与 TSX 形态（213 条）；多行模板换行改用 &#10; 编码
       （此前在 IDE 中被压成一行）并按代码风格重新格式化；TSX 形态由标记源码自动转换；
       缩写 bDateRange 改为 bDateRangePicker。<br>
+      新增函数式 API 补全：BMessage. / BNotification. / BMessageBox. 弹出方法候选（含签名与说明，与 VSCode 插件同源）；<br>
+      新增 CSS 变量补全：.vue style / css / scss / less 中输入 --b- 前缀弹出 76 个 beaver-ui 全局变量候选（含分组与默认值）。<br>
       1.0.0：品牌重塑为 Beaver UI；内置 beaver-ui 1.0.0 全量数据（b-* 标签、属性候选、
       速查文档、Live Templates）；构建链升级至 intellij-platform-gradle-plugin 2.x，
       兼容 IDEA 2023.1 及以上版本。
@@ -53,6 +56,13 @@
         <!-- TSX/JSX（Vue JSX）补全：标签名/属性名/属性值（文本启发式） -->
         <completion.contributor language="TypeScript" implementationClass="com.yearrow.beaverui.xml.BeaverJsxCompletionContributor"/>
         <completion.contributor language="JavaScript" implementationClass="com.yearrow.beaverui.xml.BeaverJsxCompletionContributor"/>
+
+        <!-- 函数式 API 补全：BMessage. / BNotification. / BMessageBox. 方法候选 -->
+        <completion.contributor language="TypeScript" implementationClass="com.yearrow.beaverui.completion.BeaverFunctionalApiCompletionContributor"/>
+        <completion.contributor language="JavaScript" implementationClass="com.yearrow.beaverui.completion.BeaverFunctionalApiCompletionContributor"/>
+
+        <!-- CSS 变量补全：b 前缀自定义属性候选（style 段 / css / scss，SCSS 经 base 语言继承覆盖） -->
+        <completion.contributor language="CSS" implementationClass="com.yearrow.beaverui.completion.BeaverCssVariableCompletionContributor"/>
     </extensions>
 
     <actions>
